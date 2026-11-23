@@ -13,8 +13,10 @@ dot_config/yazi/state.toml
 # Ignore macOS-only configs on non-macOS systems
 # Sketchybar & Aerospace
 {{ if ne .chezmoi.os "darwin" }}
-dot_config/sketchybar/
-dot_config/aerospace/
+.config/sketchybar/
+.config/sketchybar/**
+.config/aerospace/
+.config/aerospace/**
 {{ end }}
 
 # 忽略所有 Claude Code 的打包 skill 文件
