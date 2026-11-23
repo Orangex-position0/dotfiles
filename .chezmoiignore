@@ -1,13 +1,18 @@
 # Ignore Windows-only configs on non-Windows systems
 # glazewm & yasb config
 {{ if ne .chezmoi.os "windows" }}
-dot_glzr/
-dot_config/yasb/
+.glzr/
+.glzr/**
+.config/yasb/
+.config/yasb/**
 {{ end }}
-dot_config/yazi/plugins/**
-dot_config/yazi/flavors/**
-dot_config/yazi/cache/**
-dot_config/yazi/state.toml
+.config/yazi/plugins/
+.config/yazi/plugins/**
+.config/yazi/flavors/
+.config/yazi/flavors/**
+.config/yazi/cache/
+.config/yazi/cache/**
+.config/yazi/state.toml
 
 
 # Ignore macOS-only configs on non-macOS systems
@@ -25,8 +30,10 @@ dot_config/yazi/state.toml
 # Zed editor config - 各平台只保留对应路径
 {{- if ne .chezmoi.os "windows" }}
 AppData/Roaming/Zed/
+AppData/Roaming/Zed/**
 {{- end }}
 
 {{- if eq .chezmoi.os "windows" }}
 .config/zed/
+.config/zed/**
 {{- end }}

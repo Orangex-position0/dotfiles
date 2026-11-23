@@ -27,7 +27,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 
 `README*.md`, `docs/`, `keyboard-layouts/` and `scripts/` are also currently managed and can be copied into the target directory. They are not excluded by `.chezmoiignore`.
 
-**Platform caveat:** `.chezmoiignore` contains platform conditions, but some patterns use source names such as `dot_glzr/` and `dot_config/yasb/`. Ignore patterns match target paths, so these do not currently exclude the corresponding Windows files on macOS. Check `chezmoi managed` before applying; platform labels above describe intended use, not guaranteed exclusions.
+`.chezmoiignore` deploys AeroSpace and SketchyBar only on macOS, GlazeWM and YASB only on Windows, and Zed to the platform-specific path. Check `chezmoi managed` before applying.
 
 ## Claude Code Configuration
 

@@ -27,7 +27,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-**平台过滤注意事项：** `.chezmoiignore` 虽然包含平台条件，但部分模式使用了 `dot_glzr/`、`dot_config/yasb/` 等 source 名称。忽略规则匹配的是 target 路径，因此这些模式目前不会在 macOS 上排除对应的 Windows 文件。应用前请检查 `chezmoi managed`；上表的平台标注说明预期用途，不代表已经正确过滤。
+`.chezmoiignore` 仅在 macOS 部署 AeroSpace 和 SketchyBar，仅在 Windows 部署 GlazeWM 和 YASB，并按平台部署 Zed 路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 
