@@ -79,6 +79,8 @@ chezmoi apply
 
 应用前请备份已有文件。这些是个人配置：`.zshrc` 包含本机 Miniconda 路径、Homebrew 插件加载和代理端口 `7897`；`.config/zsh` 符号链接指向 `../config-collections/zsh/.config/zsh`，其目标内容不在本仓库中。请先检查这些路径及所需工具。
 
+SketchyBar 配置使用 SbarLua。应用前需安装 AeroSpace、SketchyBar、`Hack Nerd Font`、`sketchybar-app-font`，并准备相互兼容的 Lua 解释器 `~/.local/bin/lua-sketchybar` 和 SbarLua 模块 `~/.local/share/sketchybar_lua/sketchybar.so`；后两者不由 chezmoi 管理。旧 shell 插件已从 source 移除。
+
 ## 日常维护
 
 ```bash

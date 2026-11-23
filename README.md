@@ -79,6 +79,8 @@ chezmoi apply
 
 Back up existing files before applying. These are personal configurations: `.zshrc` includes a machine-specific Miniconda path, Homebrew plugin loading and proxy port `7897`. The `.config/zsh` symlink points to `../config-collections/zsh/.config/zsh`, whose destination is not included in this repository. Review these paths and required tools first.
 
+The SketchyBar configuration uses SbarLua. Before applying it, install AeroSpace, SketchyBar, `Hack Nerd Font`, and `sketchybar-app-font`, and provide a compatible Lua interpreter at `~/.local/bin/lua-sketchybar` and SbarLua module at `~/.local/share/sketchybar_lua/sketchybar.so`. Chezmoi does not manage the interpreter or module. Legacy shell plugins have been removed from the source.
+
 ## Daily Maintenance
 
 ```bash

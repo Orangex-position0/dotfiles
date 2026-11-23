@@ -51,7 +51,7 @@ automatically-unhide-macos-hidden-apps = false
 #
 #
 # Notify Sketchybar about workspace change and update icons
-exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE && ~/.config/sketchybar/plugins/update_workspace_icons.sh']
+exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE']
 
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -110,23 +110,26 @@ outer.left = 5
 
 # App shortcuts
 alt-b = 'exec-and-forget open -a /Applications/Brave\ Browser.app'
-alt-t = 'layout floating tiling'
 alt-shift-t = 'exec-and-forget open -a /Applications/Ghostty.app'
-# 修改 alt-p 为 alt-shift-p 以避免与窗口调整快捷键冲突
-alt-shift-p = 'exec-and-forget open -a /Applications/Adobe\ Premiere\ Pro\ 2024/Adobe\ Premiere\ Pro\ 2024.app/'
+# Premiere 避开与 GlazeWM 对齐的窗口管理快捷键
+alt-shift-v = 'exec-and-forget open -a /Applications/Adobe\ Premiere\ Pro\ 2024/Adobe\ Premiere\ Pro\ 2024.app/'
 alt-w = 'exec-and-forget open -a /Applications/Obsidian.app'
-alt-shift-r = ['exec-and-forget /opt/homebrew/bin/sketchybar --reload']
+alt-shift-r = 'reload-config'
+alt-shift-b = 'exec-and-forget /opt/homebrew/bin/sketchybar --reload'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
 # 统一为 GlazeWM 风格的布局切换快捷键
-# 注意：Aerospace 没有直接的 toggle-tiling-direction 命令
-# 使用布局切换作为替代：在水平平铺和垂直平铺之间切换
-alt-v = 'layout tiles horizontal vertical'
+# 在水平和垂直方向之间切换，不改变 tiles/accordion 布局
+alt-v = 'layout horizontal vertical'
 # 保留原有布局快捷键
 alt-e = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
 alt-f = 'fullscreen'
 alt-m = 'macos-native-minimize'
+alt-r = ['exec-and-forget sketchybar --trigger aerospace_mode_change MODE=resize', 'mode resize']
+alt-t = 'layout tiling'
+alt-shift-space = 'layout floating'
+alt-shift-q = 'close'
 alt-y = ['focus right', 'join-with down', 'layout tiles horizontal']
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
 alt-h = 'focus left'
@@ -143,13 +146,11 @@ alt-shift-k = 'move up'
 alt-shift-l = 'move right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-# 统一为 GlazeWM 风格的窗口调整快捷键
-# 注意：Aerospace 只支持智能调整，不支持分别调整宽度和高度
-alt-u = 'resize smart -50'      # 减少尺寸 (类似 GlazeWM 的宽度减少)
-alt-p = 'resize smart +50'      # 增加尺寸 (类似 GlazeWM 的宽度增加)
-# alt-o 和 alt-i 暂时映射到相同的智能调整，因为 Aerospace 不支持分别调整高度
-alt-o = 'resize smart +50'      # 增加尺寸 (类似 GlazeWM 的高度增加)
-alt-i = 'resize smart -50'      # 减少尺寸 (类似 GlazeWM 的高度减少)
+# 与 GlazeWM 的宽度、高度调整键位保持一致
+alt-u = 'resize width -30'
+alt-p = 'resize width +30'
+alt-o = 'resize height +30'
+alt-i = 'resize height -30'
 # 保留原有的快捷键作为备选
 alt-shift-minus = 'resize smart -50'
 alt-shift-equal = 'resize smart +50'
@@ -186,23 +187,35 @@ alt-s = '''exec-and-forget bash -c "aerospace list-workspaces --monitor focused 
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-alt-shift-semicolon = 'mode service'
+alt-shift-semicolon = ['exec-and-forget sketchybar --trigger aerospace_mode_change MODE=service', 'mode service']
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
-esc = ['reload-config', 'mode main']
-r = ['flatten-workspace-tree', 'mode main'] # reset layout
-f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
-backspace = ['close-all-windows-but-current', 'mode main']
+esc = ['reload-config', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+r = ['flatten-workspace-tree', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+f = ['layout floating tiling', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+backspace = ['close-all-windows-but-current', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
 
 # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
 #s = ['layout sticky tiling', 'mode main']
 
-alt-shift-h = ['join-with left', 'mode main']
-alt-shift-j = ['join-with down', 'mode main']
-alt-shift-k = ['join-with up', 'mode main']
-alt-shift-l = ['join-with right', 'mode main']
+alt-shift-h = ['join-with left', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+alt-shift-j = ['join-with down', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+alt-shift-k = ['join-with up', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+alt-shift-l = ['join-with right', 'mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+
+[mode.resize.binding]
+h = 'resize width -30'
+left = 'resize width -30'
+l = 'resize width +30'
+right = 'resize width +30'
+k = 'resize height +30'
+up = 'resize height +30'
+j = 'resize height -30'
+down = 'resize height -30'
+esc = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
+enter = ['mode main', 'exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main']
 
 # Default space
 [[on-window-detected]]
