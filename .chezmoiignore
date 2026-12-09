@@ -22,6 +22,8 @@
 .config/sketchybar/**
 .config/aerospace/
 .config/aerospace/**
+.config/rift/
+.config/rift/**
 {{ end }}
 
 # 忽略所有 Claude Code 的打包 skill 文件

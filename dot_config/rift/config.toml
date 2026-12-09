@@ -1,0 +1,168 @@
+# ==========================================
+# Rift Configuration - GlazeWM Style
+# ==========================================
+
+# ------------------------------------------
+# General Settings
+# ------------------------------------------
+
+[settings]
+# Global animation
+animate = false
+animation_duration = 0.10
+# 0.0 = use the display's refresh rate
+animation_fps = 0.0
+animation_easing = "ease_out_cubic"
+
+default_disable = false
+hot_reload = true
+
+focus_follows_mouse = false
+mouse_follows_focus = false
+mouse_hides_on_focus = false
+
+# ------------------------------------------
+# Layout
+# ------------------------------------------
+
+[settings.layout]
+mode = "scrolling"
+
+# default window size (scrolling mode)
+[settings.layout.scrolling]
+
+animate = true
+
+# Column width
+column_width_ratio = 0.9
+min_column_width_ratio = 0.3
+max_column_width_ratio = 1.0
+
+preset_column_widths = [0.5, 0.9, 1.0]
+
+preserve_window_sizes = false
+expand_single_column = true
+
+# Navigation
+alignment = "center"
+focus_navigation_style = "niri"
+
+# Window insertion
+window_insertion_point = "next_to_selection"
+
+# Trackpad gestures
+[settings.layout.scrolling.gestures]
+enabled = true
+invert_horizontal = false
+fingers = 3
+propagate_to_workspace_swipe = false
+
+[settings.layout.gaps.outer]
+top = 8
+bottom = 8
+left = 8
+right = 8
+
+[settings.layout.gaps.inner]
+horizontal = 8
+vertical = 8
+
+# ------------------------------------------
+# Workspace
+# ------------------------------------------
+
+[virtual_workspaces]
+enabled = true
+default_workspace_count = 9
+preserve_focus_per_workspace = true
+workspace_auto_back_and_forth = false
+
+workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+auto_assign_windows = true
+
+# 按原 AeroSpace 规则分配新窗口，数字表示工作区名称。
+app_rules = [
+    { app_id = "com.brave.Browser", workspace = "1" },
+    { app_id = "org.chromium.Thorium", workspace = "1" },
+    { app_id = "com.microsoft.Outlook", workspace = "2" },
+    { app_id = "com.microsoft.teams2", workspace = "3" },
+    { app_id = "com.microsoft.Word", workspace = "4" },
+    { app_id = "com.microsoft.Powerpoint", workspace = "4" },
+    { app_id = "com.microsoft.Excel", workspace = "4" },
+    { app_id = "com.mitchellh.ghostty", workspace = "5" },
+    { app_id = "com.apple.MobileSMS", workspace = "6" },
+    { app_id = "tv.plex.plexamp", workspace = "7" },
+]
+
+# ------------------------------------------
+# Keybindings
+# ------------------------------------------
+
+[keys]
+
+# Focus window (vim keybindings)
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+# Cycle focus within current workspace
+"Alt + H" = "prev_window"
+"Alt + L" = "next_window"
+
+# Move window
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+
+# Switch workspace
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+"Alt + 5" = { switch_to_workspace = 4 }
+"Alt + 6" = { switch_to_workspace = 5 }
+"Alt + 7" = { switch_to_workspace = 6 }
+"Alt + 8" = { switch_to_workspace = 7 }
+"Alt + 9" = { switch_to_workspace = 8 }
+
+# Move window to workspace
+"Alt + Shift + 1" = { move_window_to_workspace = 0 }
+"Alt + Shift + 2" = { move_window_to_workspace = 1 }
+"Alt + Shift + 3" = { move_window_to_workspace = 2 }
+"Alt + Shift + 4" = { move_window_to_workspace = 3 }
+"Alt + Shift + 5" = { move_window_to_workspace = 4 }
+"Alt + Shift + 6" = { move_window_to_workspace = 5 }
+"Alt + Shift + 7" = { move_window_to_workspace = 6 }
+"Alt + Shift + 8" = { move_window_to_workspace = 7 }
+"Alt + Shift + 9" = { move_window_to_workspace = 8 }
+
+# Workspace navigation
+"Alt + D" = "switch_to_last_workspace"
+"Alt + Left" = "prev_workspace"
+"Alt + Right" = "next_workspace"
+
+# Window state
+"Alt + F" = "toggle_fullscreen"
+"Alt + Shift + F" = "toggle_fullscreen_within_gaps"
+"Alt + Shift + Space" = "toggle_window_floating"
+"Alt + Shift + Q" = "close_window"
+
+# Layout management
+"Alt + V" = "toggle_orientation"
+"Alt + S" = "toggle_stack"
+"Alt + B" = "balance"
+
+# 按预设顺序切换列宽：50%、90%、100%。
+"Alt + R" = "switch_preset_column_width"
+
+# Resize window
+"Alt + Ctrl + H" = { resize_window_shrink = "horizontal" }
+"Alt + Ctrl + L" = { resize_window_grow = "horizontal" }
+"Alt + Ctrl + J" = { resize_window_grow = "vertical" }
+"Alt + Ctrl + K" = { resize_window_shrink = "vertical" }
+
+# Launch application
+"Alt + Enter" = { exec = ["open", "-a", "Ghostty"] }
+
+# Rift management
+"Alt + Shift + R" = "reload_config"
+"Alt + Z" = "toggle_space_activated"
