@@ -1,9 +1,13 @@
+[mgr]
+# Show hidden files by default
+show_hidden = true
+
 [[plugin.prepend_fetchers]]
-id  = "git"
+id = "git"
 url = "*"
 run = "git"
 
 [[plugin.prepend_fetchers]]
-id  = "git"
+id = "git"
 url = "*/"
 run = "git"
