@@ -37,8 +37,8 @@ sbar.default({
   icon = { font = "Hack Nerd Font:Bold:14.0", color = color.text },
   label = { font = "SF Pro:Semibold:13.0", color = color.text },
 })
-sbar.add("event", "aerospace_workspace_change")
-sbar.add("event", "aerospace_mode_change")
+sbar.add("event", "rift_workspace_changed")
+sbar.add("event", "rift_windows_changed")
 
 local spaces = {}
 local left_members = {}
@@ -46,6 +46,7 @@ for sid = 1, 9 do
   local name = "space." .. sid
   local item = sbar.add("item", name, {
     position = "left",
+    click_script = "/opt/homebrew/bin/rift-cli execute workspace switch " .. (sid - 1),
     icon = { string = tostring(sid), color = color.muted,
       padding_left = 6, padding_right = 6 },
     label = { drawing = false, font = "sketchybar-app-font:Regular:14.0",
@@ -53,9 +54,6 @@ for sid = 1, 9 do
     background = { drawing = false, color = color.accent,
       corner_radius = 1, height = 2, y_offset = -14 },
   })
-  item:subscribe("mouse.clicked", function()
-    sbar.exec("aerospace workspace " .. sid)
-  end)
   spaces[sid] = item
   left_members[#left_members + 1] = name
 end
@@ -69,21 +67,6 @@ front_app:subscribe("front_app_switched", function(env)
   front_app:set({ label = { string = env.INFO } })
 end)
 left_members[#left_members + 1] = "front_app"
-
-local mode_item = sbar.add("item", "mode_indicator", {
-  position = "left", drawing = false, updates = true,
-  icon = { drawing = false },
-  label = { color = color.yellow, font = "SF Pro:Bold:11.0" },
-})
-local function show_mode(mode)
-  mode = tostring(mode or ""):match("^%s*(.-)%s*$")
-  mode_item:set({ drawing = mode ~= "" and mode ~= "main",
-    label = { string = "[" .. mode .. "]" } })
-end
-mode_item:subscribe("aerospace_mode_change", function(env)
-  show_mode(env.MODE)
-end)
-left_members[#left_members + 1] = "mode_indicator"
 
 local clock = sbar.add("item", "clock", {
   position = "right", padding_left = 12, padding_right = 10,
@@ -174,17 +157,25 @@ sbar.add("bracket", "right_island", { "clock", "cpu", "memory", "volume", "batte
 
 local observer = sbar.add("item", "workspace_observer", { drawing = false, updates = true, update_freq = 60 })
 local function update_spaces()
-  sbar.exec("aerospace list-workspaces --focused", function(focused)
-    focused = tonumber(tostring(focused):match("%d+"))
-    sbar.exec("aerospace list-windows --all --format '%{workspace}|%{app-name}'", function(output)
-      local apps = {}
-      local seen = {}
-      for line in tostring(output):gmatch("[^\r\n]+") do
-        local sid_text, app = line:match("^(%d+)|(.+)$")
-        local sid = tonumber(sid_text)
-        if sid and app then
-          apps[sid] = apps[sid] or {}
-          seen[sid] = seen[sid] or {}
+  sbar.exec("/opt/homebrew/bin/rift-cli query workspaces", function(workspaces)
+    if type(workspaces) ~= "table" then return end
+    local focused
+    local apps = {}
+    local seen = {}
+    local occupied = {}
+    for _, workspace in ipairs(workspaces) do
+      local sid = tonumber(workspace.index)
+      if sid then
+        sid = sid + 1
+        if workspace.is_focused then focused = sid end
+        occupied[sid] = occupied[sid] or (tonumber(workspace.window_count) or 0) > 0
+        apps[sid] = apps[sid] or {}
+        seen[sid] = seen[sid] or {}
+        for _, window in ipairs(workspace.windows or {}) do
+          local app = window.app_name
+          if window.is_focused and workspace.is_focused then
+            front_app:set({ label = { string = app or "" } })
+          end
           local glyph = app_icons[app]
           if glyph and not seen[sid][glyph] and #apps[sid] < 2 then
             apps[sid][#apps[sid] + 1] = glyph
@@ -192,20 +183,21 @@ local function update_spaces()
           end
         end
       end
-      for sid, item in ipairs(spaces) do
-        local active = sid == focused
-        local glyphs = apps[sid] and table.concat(apps[sid], " ") or ""
-        item:set({
-          drawing = active or apps[sid] ~= nil,
-          background = { drawing = active },
-          icon = { color = active and color.text or color.muted },
-          label = { drawing = glyphs ~= "", string = glyphs },
-        })
-      end
-    end)
+    end
+    for sid, item in ipairs(spaces) do
+      local active = sid == focused
+      local glyphs = apps[sid] and table.concat(apps[sid], " ") or ""
+      item:set({
+        drawing = active or occupied[sid] == true,
+        background = { drawing = active },
+        icon = { color = active and color.text or color.muted },
+        label = { drawing = glyphs ~= "", string = glyphs },
+      })
+    end
   end)
 end
-observer:subscribe({ "aerospace_workspace_change", "space_windows_change", "routine", "forced" }, update_spaces)
+observer:subscribe({ "rift_workspace_changed", "rift_windows_changed", "front_app_switched",
+  "space_windows_change", "system_woke", "routine", "forced" }, update_spaces)
 
 sbar.hotload(true)
 sbar.end_config()
@@ -214,8 +206,4 @@ update_clock()
 update_cpu()
 update_memory()
 update_battery()
-sbar.exec("aerospace list-windows --focused --format '%{app-name}'", function(name)
-  front_app:set({ label = { string = tostring(name):gsub("%s+$", "") } })
-end)
-sbar.exec("aerospace list-modes --current", show_mode)
 sbar.event_loop()

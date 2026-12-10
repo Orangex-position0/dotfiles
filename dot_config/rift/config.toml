@@ -7,6 +7,11 @@
 # ------------------------------------------
 
 [settings]
+# 启动时注册 SketchyBar 事件订阅，重启 Rift 后自动恢复。
+run_on_start = [
+    "/opt/homebrew/bin/rift-cli subscribe cli --event workspace_changed --command /opt/homebrew/bin/sketchybar --args=--trigger --args=rift_workspace_changed",
+    "/opt/homebrew/bin/rift-cli subscribe cli --event windows_changed --command /opt/homebrew/bin/sketchybar --args=--trigger --args=rift_windows_changed",
+]
 # Global animation
 animate = false
 animation_duration = 0.10
