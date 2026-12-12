@@ -7,370 +7,369 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-    "project_panel": {
-        "dock": "left",
+  "project_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+
+  // ========== 1.Appearance ==========
+  "vim_mode": true,
+  "theme": {
+    "mode": "dark",
+    "light": "One Dark",
+    "dark": "Catppuccin Macchiato",
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Catppuccin Macchiato",
+    "dark": "Catppuccin Macchiato",
+  },
+  "base_keymap": "JetBrains",
+  "ui_font_size": 18,
+  // 代码编辑区（Buffer）的字体样式
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 16,
+  "buffer_font_weight": 500,
+  "relative_line_numbers": "enabled",
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
+    "show_background": true,
+  },
+  "indent_guides": {
+    "enabled": true,
+    "line_width": 2,
+    "active_line_width": 3,
+    "coloring": "fixed",
+    "background_coloring": "disabled",
+  },
+
+  // ========== 2.Basic ==========
+  "tab_size": 4,
+  "colorize_brackets": true,
+  "cli_default_open_behavior": "new_window",
+  // 失去编辑焦点时自动保存
+  "autosave": "on_focus_change",
+  // 保存时自动格式化
+  "format_on_save": "on",
+  "restore_on_startup": "last_workspace",
+  "vertical_scroll_margin": 6,
+  "extend_comment_on_newline": false,
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+
+    "**/.DS_Store",
+    "**/Thumbs.db",
+
+    "**/.classpath",
+    "**/.settings",
+
+    "**/node_modules",
+    "**/vendor",
+
+    "**/target",
+    "**/dist",
+    "**/build",
+    "**/.next",
+
+    "**/.cache",
+    "**/.turbo",
+
+    "**/*.min.js",
+    "**/*.lock",
+
+    "**/.tmp*",
+  ],
+
+  // ===== 2.1 terminal =====
+  "terminal": {
+    "font_family": "JetBrainsMonoNL Nerd Font",
+    "copy_on_select": true,
+  },
+
+  // ===== 2.2 git =====
+  "git": {
+    "git_gutter": "tracked_files",
+    "gutter_debounce": 100,
+    "inline_blame": {
+      "enabled": false,
     },
-    "outline_panel": {
-        "dock": "left",
+    "branch_picker": {
+      "show_author_name": false,
     },
-    "collaboration_panel": {
-        "dock": "left",
-    },
-    "agent": {
-        "dock": "right",
-        "favorite_models": [],
-        "model_parameters": [],
-    },
-    "git_panel": {
-        "dock": "left",
+    "hunk_style": "staged_hollow",
+  },
+
+  // ========== 3.Development ==========
+  "languages": {
+    // 前端默认 2 空格；项目配置优先。JSX 使用 JavaScript 语言配置。
+    "HTML": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
     },
 
-    // ========== 1.Appearance ==========
-    "vim_mode": true,
-    "theme": {
-        "mode": "dark",
-        "light": "One Dark",
-        "dark": "Catppuccin Macchiato",
-    },
-    "icon_theme": {
-        "mode": "light",
-        "light": "Catppuccin Macchiato",
-        "dark": "Catppuccin Macchiato",
-    },
-    "base_keymap": "JetBrains",
-    "ui_font_size": 18,
-    // 代码编辑区（Buffer）的字体样式
-    "buffer_font_family": "JetBrains Mono",
-    "buffer_font_size": 16,
-    "buffer_font_weight": 500,
-    "relative_line_numbers": "enabled",
-    "tabs": {
-        "file_icons": true,
-        "git_status": true,
-    },
-    "inlay_hints": {
-        "enabled": true,
-        "show_type_hints": true,
-        "show_parameter_hints": true,
-        "show_other_hints": true,
-        "show_background": true,
-    },
-    "indent_guides": {
-        "enabled": true,
-        "line_width": 2,
-        "active_line_width": 3,
-        "coloring": "fixed",
-        "background_coloring": "disabled",
+    "CSS": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
     },
 
-    // ========== 2.Basic ==========
-    "tab_size": 4,
-    "colorize_brackets": true,
-    "cli_default_open_behavior": "new_window",
-    // 启用文件保存时自动格式化功能
-    "format_on_save": "on",
-    "restore_on_startup": "last_workspace",
-    "vertical_scroll_margin": 6,
-    "extend_comment_on_newline": false,
-    "file_scan_exclusions": [
-        "**/.git",
-        "**/.svn",
-        "**/.hg",
-        "**/CVS",
-
-        "**/.DS_Store",
-        "**/Thumbs.db",
-
-        "**/.classpath",
-        "**/.settings",
-
-        "**/node_modules",
-        "**/vendor",
-
-        "**/target",
-        "**/dist",
-        "**/build",
-        "**/.next",
-
-        "**/.cache",
-        "**/.turbo",
-
-        "**/*.min.js",
-        "**/*.lock",
-
-        "**/.tmp*",
-    ],
-
-    // ===== 2.1 terminal =====
-    "terminal": {
-        "font_family": "JetBrainsMonoNL Nerd Font",
-        "copy_on_select": true,
+    "SCSS": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
     },
 
-    // ===== 2.2 git =====
-    "git": {
-        "git_gutter": "tracked_files",
-        "gutter_debounce": 100,
-        "inline_blame": {
-            "enabled": false,
+    "JSON": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
+    },
+
+    "JSONC": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
+    },
+
+    "Java": {
+      "enable_language_server": true,
+      "language_servers": ["jdtls"],
+      "tab_size": 4,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      "formatter": "language_server",
+    },
+
+    "Rust": {
+      "tab_size": 4,
+      "formatter": {
+        "external": {
+          "command": "rustfmt",
         },
-        "branch_picker": {
-            "show_author_name": false,
-        },
-        "hunk_style": "staged_hollow",
+      },
     },
 
-    // ========== 3.Development ==========
-    "languages": {
-        // 前端默认 2 空格；项目配置优先。JSX 使用 JavaScript 语言配置。
-        "HTML": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
-            },
-            "formatter": "prettier",
-        },
+    "Go": {
+      "tab_size": 4,
+      "format_on_save": "on",
+      "formatter": "auto",
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+      },
+    },
 
-        "CSS": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
-            },
-            "formatter": "prettier",
-        },
+    "Vue.js": {
+      "enable_language_server": true,
+      "language_servers": ["vue-language-server", "vtsls", "..."],
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": "prettier",
+    },
 
-        "SCSS": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
-            },
-            "formatter": "prettier",
-        },
+    "TypeScript": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": [
+        "prettier",
+        { "code_action": "source.organizeImports" },
+        { "code_action": "source.fixAll.eslint" },
+      ],
+    },
 
-        "JSON": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
-            },
-            "formatter": "prettier",
-        },
+    "JavaScript": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": ["prettier", { "code_action": "source.fixAll.eslint" }],
+    },
 
-        "JSONC": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
-            },
-            "formatter": "prettier",
-        },
+    "TSX": {
+      "tab_size": 2,
+      "hard_tabs": false,
+      "format_on_save": "on",
+      // 仅作为无项目 Prettier 配置时的默认值。
+      "prettier": {
+        "allowed": true,
+        "tabWidth": 2,
+        "useTabs": false,
+      },
+      "formatter": [
+        "prettier",
+        { "code_action": "source.organizeImports" },
+        { "code_action": "source.fixAll.eslint" },
+      ],
+    },
+  },
 
-        "Java": {
-            "enable_language_server": true,
-            "language_servers": ["jdtls"],
-            "tab_size": 4,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            "formatter": "language_server",
-        },
-
-        "Rust": {
-            "tab_size": 4,
-            "formatter": {
-                "external": {
-                    "command": "rustfmt",
+  "lsp": {
+    // https://github.com/zed-extensions/java
+    // JDTLS 需要 JDK 25+；Homebrew opt 路径不绑定具体补丁版本。
+    "jdtls": {
+      "settings": {
+        "java_home": "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home",
+        "lombok_support": true,
+      },
+      // 注意：与 settings 同级，不放在 settings 内。
+      "initialization_options": {
+        "settings": {
+          "java": {
+            "configuration": {
+              // 项目 JDK 与运行 JDTLS 的 JDK 分开配置。
+              "runtimes": [
+                {
+                  "name": "JavaSE-21",
+                  "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+                  "default": true,
                 },
+              ],
             },
-        },
-
-        "Go": {
-            "tab_size": 4,
-            "format_on_save": "on",
-            "formatter": "auto",
-            "code_actions_on_format": {
-                "source.organizeImports": true,
+            "signatureHelp": {
+              "enabled": true,
             },
-        },
-
-        "Vue.js": {
-            "enable_language_server": true,
-            "language_servers": ["vue-language-server", "vtsls", "..."],
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
+            "inlayHints": {
+              "parameterNames": {
+                "enabled": "all",
+              },
             },
-            "formatter": "prettier",
-        },
-
-        "TypeScript": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
+            "format": {
+              "enabled": true,
             },
-            "formatter": [
-                "prettier",
-                { "code_action": "source.organizeImports" },
-                { "code_action": "source.fixAll.eslint" },
-            ],
-        },
-
-        "JavaScript": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
+            "maven": {
+              "downloadSources": true,
             },
-            "formatter": [
-                "prettier",
-                { "code_action": "source.fixAll.eslint" },
-            ],
-        },
-
-        "TSX": {
-            "tab_size": 2,
-            "hard_tabs": false,
-            "format_on_save": "on",
-            // 仅作为无项目 Prettier 配置时的默认值。
-            "prettier": {
-                "allowed": true,
-                "tabWidth": 2,
-                "useTabs": false,
+            "eclipse": {
+              "downloadSources": true,
             },
-            "formatter": [
-                "prettier",
-                { "code_action": "source.organizeImports" },
-                { "code_action": "source.fixAll.eslint" },
-            ],
+          },
         },
+      },
     },
 
-    "lsp": {
-        // https://github.com/zed-extensions/java
-        // JDTLS 需要 JDK 25+；Homebrew opt 路径不绑定具体补丁版本。
-        "jdtls": {
-            "settings": {
-                "java_home": "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home",
-                "lombok_support": true,
-            },
-            // 注意：与 settings 同级，不放在 settings 内。
-            "initialization_options": {
-                "settings": {
-                    "java": {
-                        "configuration": {
-                            // 项目 JDK 与运行 JDTLS 的 JDK 分开配置。
-                            "runtimes": [
-                                {
-                                    "name": "JavaSE-21",
-                                    "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
-                                    "default": true,
-                                },
-                            ],
-                        },
-                        "signatureHelp": {
-                            "enabled": true,
-                        },
-                        "inlayHints": {
-                            "parameterNames": {
-                                "enabled": "all",
-                            },
-                        },
-                        "format": {
-                            "enabled": true,
-                        },
-                        "maven": {
-                            "downloadSources": true,
-                        },
-                        "eclipse": {
-                            "downloadSources": true,
-                        },
-                    },
-                },
-            },
-        },
+    // https://zed.dev/docs/languages/vue
+    // 需安装 Vue 扩展；TypeScript SDK 默认从项目 node_modules 中查找。
+    "vue": {
+      "settings": {
+        "vue.inlayHints.inlineHandlerLeading": true,
+        "vue.inlayHints.missingProps": true,
+        "vue.inlayHints.optionsWrapper": true,
+        "vue.inlayHints.vBindShorthand": true,
+      },
+    },
 
-        // https://zed.dev/docs/languages/vue
-        // 需安装 Vue 扩展；TypeScript SDK 默认从项目 node_modules 中查找。
-        "vue": {
-            "settings": {
-                "vue.inlayHints.inlineHandlerLeading": true,
-                "vue.inlayHints.missingProps": true,
-                "vue.inlayHints.optionsWrapper": true,
-                "vue.inlayHints.vBindShorthand": true,
-            },
+    "rust-analyzer": {
+      "initialization_options": {
+        "checkOnSave": true,
+        "check": {
+          "command": "clippy",
         },
+      },
+    },
 
-        "rust-analyzer": {
-            "initialization_options": {
-                "checkOnSave": true,
-                "check": {
-                    "command": "clippy",
-                },
-            },
+    "eslint": {
+      "settings": {
+        "codeActionOnSave": {
+          "rules": ["import/order"],
         },
+      },
+    },
 
-        "eslint": {
-            "settings": {
-                "codeActionOnSave": {
-                    "rules": ["import/order"],
-                },
-            },
+    "gopls": {
+      "initialization_options": {
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true,
         },
-
+      },
+      "settings": {
         "gopls": {
-            "initialization_options": {
-                "hints": {
-                    "assignVariableTypes": true,
-                    "compositeLiteralFields": true,
-                    "compositeLiteralTypes": true,
-                    "constantValues": true,
-                    "functionTypeParameters": true,
-                    "parameterNames": true,
-                    "rangeVariableTypes": true,
-                },
-            },
-            "settings": {
-                "gopls": {
-                    "usePlaceholders": true,
-                    "staticcheck": true,
-                },
-            },
+          "usePlaceholders": true,
+          "staticcheck": true,
         },
+      },
     },
+  },
 }
