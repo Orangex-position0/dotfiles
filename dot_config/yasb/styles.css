@@ -120,33 +120,6 @@ For more information about configuration options, please visit the Wiki https://
 .widget .label {
     padding: 0px 2px;
 }
-.komorebi-active-layout {
-    padding: 0
-}
-.komorebi-workspaces .offline-status {
-    color: var(--text4);
-    font-size: 12px;
-    padding: 0 0 0 4px;
-    font-weight: 600;
-}
-.komorebi-workspaces .ws-btn {
-    border: none;
-    background-color: var(--text4);
-    margin: 0 3px;
-    height: 9px;
-    width: 9px;
-    border-radius: 4px;
-}
-.komorebi-workspaces .ws-btn:hover {
-    color: var(--text2);
-}
-.komorebi-workspaces .ws-btn.populated {
-    background-color: var(--lavender);
-}
-.komorebi-workspaces .ws-btn.active {
-    background-color: var(--blue);
-    width: 36px;
-}
 .power-menu-widget .label {
     color: #f38ba8;
     font-size: 13px;
@@ -217,57 +190,8 @@ For more information about configuration options, please visit the Wiki https://
     color: var(--blue);
     margin: 0px 2px 0 0;
 }
-.weather-widget,
 .volume-widget {
     padding: 0 6px;
-}
-.weather-widget .icon {
-    font-size: 18px;
-    margin: 0 2px 1px 0;
-    color: var(--yellow);
-}
-.weather-card {
-    background-color: var(--bg-color1);
-    border-radius: 8px;
-    min-width: 540px;
-    border: 1px solid var(--bg-color2);
-}
-.weather-card-today .label {
-    font-size: 12px;
-}
-.weather-card-today .label.location {
-    font-size: 24px;
-    font-weight: 700;
-}
-.weather-card-today .label.alert {
-    font-size: 12px;
-    font-weight: 700;
-    background-color: rgba(247, 199, 42, 0.05);
-    border: 1px solid rgba(247, 209, 42, 0.1);
-    color: rgba(196, 181, 162, 0.85);
-    border-radius: 6px;
-    padding: 5px 0;
-}
-.weather-card-day {
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background-color: rgba(17, 17, 27, 0.2);
-}
-.weather-card-day.active {
-    border: 1px solid rgb(61, 61, 80);
-}
-.weather-card-day .label {
-    font-size: 12px;
-}
-.weather-card .hourly-container {
-    background-color: transparent;
-    min-height: 150px;
-    border: none
-}
-.weather-card .hourly-data {
-    background-color: #FAE93F;
-    font-size: 12px;
-    font-weight: bold;
 }
 .media-widget {
     padding: 0;
@@ -493,55 +417,32 @@ For more information about configuration options, please visit the Wiki https://
     color: rgb(255, 255, 255);
     margin-top: -20px;
 }
-.glazewm-tiling-direction {
-    background-color: transparent;
-    padding: 0;
-    margin: 0;
-}
-
-.glazewm-tiling-direction .btn {
-    font-size: 18px;
-    width: 14px;
-    padding: 0 4px 0 4px;
-    color: #CDD6F4;
-    border: none;
-}
-
-.glazewm-tiling-direction .btn:hover {
-    background-color: #727272;
-}
-.glazewm-workspaces {
-    margin: 0;
-}
-
+/* LeopardWM uses the official GlazeWM compatibility workspace widget. */
+.glazewm-workspaces { padding: 0; }
 .glazewm-workspaces .ws-btn {
-    font-size: 14px;
-    background-color: transparent;
-    border: none;
-    padding: 0px 4px 0px 4px;
-    margin: 0 2px 0 2px;
-    color: #CDD6F4;
+    border: none; background-color: transparent; color: var(--text1);
+    margin: 0 3px; padding: 0 6px; min-width: 18px; border-radius: 4px;
 }
+.glazewm-workspaces .ws-btn.populated { color: var(--lavender); }
+.glazewm-workspaces .ws-btn.active_populated,
+.glazewm-workspaces .ws-btn.active_empty,
+.glazewm-workspaces .ws-btn.focused_populated,
+.glazewm-workspaces .ws-btn.focused_empty {
+    background-color: var(--blue); color: var(--bg-color1);
+}
+.glazewm-workspaces .ws-btn:hover { background-color: var(--bg-color2); }
+.glazewm-workspaces .icon { padding-left: 3px; }
 
-.glazewm-workspaces .ws-btn.active_populated {
-    color: #C2DAF7;
-    background-color: #727272;
+.glazewm-workspaces .ws-btn.active_populated:hover,
+.glazewm-workspaces .ws-btn.active_empty:hover,
+.glazewm-workspaces .ws-btn.focused_populated:hover,
+.glazewm-workspaces .ws-btn.focused_empty:hover {
+    background-color: var(--blue);
 }
-.glazewm-workspaces .ws-btn.active_empty {
-    color: #7D8B9D;
-    background-color: #727272;
-}
-
-.glazewm-workspaces .ws-btn.populated {
-    color: #C2DAF7;
-}
-
-.glazewm-workspaces .ws-btn.empty {
-    color: #7D8B9D;
-}
-
-.glazewm-workspaces .ws-btn:hover,
-.glazewm-workspaces .ws-btn.populated:hover,
-.glazewm-workspaces .ws-btn.empty:hover {
-    background-color: #727272;
+.glazewm-workspaces .ws-btn.active_populated .label,
+.glazewm-workspaces .ws-btn.active_empty .label,
+.glazewm-workspaces .ws-btn.focused_populated .label,
+.glazewm-workspaces .ws-btn.focused_empty .label {
+    color: var(--bg-color1);
+    font-weight: 700;
 }

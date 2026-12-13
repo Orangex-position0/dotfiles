@@ -48,9 +48,26 @@ Claude Code 配置、规则和技能已交由独立仓库管理。当前 chezmoi
 
 为 JetBrains IDEs（IntelliJ IDEA、PyCharm 等）优化的 IdeaVim 配置，包含自定义快捷键。
 
+## LeopardWM
+
+Windows 使用官方 LeopardWM 0.4.4 + YASB，参考 `dot_config/rift/config.toml` 对齐滚动工作流。安装：`scoop install -g extras/leopardwm extras/whkd extras/yasb`。官方 TOML 配置由 `AppData/Roaming/leopardwm/config/config.toml` 部署到 `%APPDATA%/leopardwm/config/config.toml`，仅在 Windows 部署。旧 Komorebi stable/nightly 与 GlazeWM 已卸载；旧配置仅归档备份，不再部署。
+
+- 内置独立列宽预设 `[0.5, 0.9, 1.0]`，默认 90%；`Alt + R` 原生循环，无列宽辅助脚本。
+- `centering_mode = "center"`、`center_past_edges = false`：中间列居中，首尾限制在内容边界；内外间隙 8 个逻辑像素。100ms ease-out 动画，系统关闭动画时仍尊重系统设置。
+- `Alt + H/L` 首尾循环焦点，`Alt + J/K` 列内上下聚焦；`Alt + Shift + H/J/K/L` 移动列或列内窗口。
+- `Alt + 1–9` 切换工作区，`Alt + Shift + 1–9` 移动窗口；`Alt + D` 返回上一工作区，`Alt + Left/Right` 切换相邻工作区。
+- `Alt + F` 全屏，`Alt + Shift + F` 切换满宽列（仍保留布局间隙），`Alt + Shift + Space` 浮动，`Alt + Shift + Q` 关闭；`Alt + S` 切换列标签，`Alt + B` 均分列宽。
+- `Alt + Ctrl + H/L` 减小/增大宽度预设，`Alt + Ctrl + J/K` 增大/减小高度预设：与 Rift 连续调整尺寸有差异。
+- `Alt + Shift + R` 重载 LeopardWM，`Alt + Z` 暂停；`Win + Ctrl + Escape` 紧急恢复窗口。
+- whkd 处理 `Alt + Enter` 启动 WezTerm，并补充 `ralt + shift + 1–9` 调用 `lwm move-to-workspace N`。LeopardWM 0.4.4 内置快捷键只认左 Alt，右 Alt 被作为 AltGr 放行，因此用这九条兼容绑定支持右侧修饰键，不修改源码或全局重映射右 Alt。其余窗口操作由 LeopardWM 处理。
+- YASB 使用官方 GlazeWM 兼容端点（localhost:6123）及其工作区组件，数字标签保留，启用应用图标；组件仅显示已占用工作区与当前工作区；每个工作区最多 3 个应用图标，当前工作区悬停仍保留高亮。栏动画为 180ms，未使用的天气定义和旧 Komorebi 样式已清理。端点不能与 GlazeWM 使用同一端口。
+- MuMu 主窗口设置 tile 规则；Clash Party 也有 tile 规则，但是否可平铺仍受进程权限和窗口类型限制。
+
+登录自启由 `run_onchange_after_windows-window-manager.ps1.tmpl` 管理：LeopardWM 使用官方 `lwm autostart enable`，whkd 和 YASB 各保留一个当前用户 Run 入口，均指向全局 Scoop 安装。GlazeWM 的旧启动快捷方式已移除。`lwm doctor` 检查运行状态，`lwm query hotkeys` 检查实际绑定，`lwm stop` 停止。
+
 ## GlazeWM
 
-Windows 平铺窗口管理器配置，用于高效的窗口管理和提升生产力。
+已退役，配置保存在 `archive/windows-window-managers/glazewm/`，不会随 chezmoi 部署。
 
 ## YASB
 

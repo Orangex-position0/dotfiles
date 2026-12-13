@@ -1,0 +1,14 @@
+# LeopardWM handles native WM bindings; whkd adds terminal and right-Alt compatibility.
+.shell cmd
+alt + return : start "" wezterm.exe start
+
+# LeopardWM 0.4.4 deliberately excludes Right Alt from native shortcuts.
+ralt + shift + 1 : lwm move-to-workspace 1
+ralt + shift + 2 : lwm move-to-workspace 2
+ralt + shift + 3 : lwm move-to-workspace 3
+ralt + shift + 4 : lwm move-to-workspace 4
+ralt + shift + 5 : lwm move-to-workspace 5
+ralt + shift + 6 : lwm move-to-workspace 6
+ralt + shift + 7 : lwm move-to-workspace 7
+ralt + shift + 8 : lwm move-to-workspace 8
+ralt + shift + 9 : lwm move-to-workspace 9

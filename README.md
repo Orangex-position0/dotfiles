@@ -48,9 +48,26 @@ Edit `.chezmoitemplates/zed-settings.json` and `.chezmoitemplates/zed-keymap.jso
 
 IdeaVim configuration for JetBrains IDEs (IntelliJ IDEA, PyCharm, etc.) with custom keybindings optimized for development workflow.
 
+## LeopardWM
+
+Windows uses official LeopardWM 0.4.4 with YASB, aligned with `dot_config/rift/config.toml`. Install with `scoop install -g extras/leopardwm extras/whkd extras/yasb`. Chezmoi deploys the official TOML at `AppData/Roaming/leopardwm/config/config.toml` to `%APPDATA%/leopardwm/config/config.toml` on Windows only. Komorebi stable/nightly and GlazeWM have been uninstalled; their old configurations are archived and no longer deployed.
+
+- Native widths `[0.5, 0.9, 1.0]`, default 90%; `Alt + R` cycles without a helper script.
+- Centered focus with `center_past_edges = false` clamps first/last columns to content boundaries; 8 logical-pixel gaps and 100ms ease-out animation.
+- `Alt + H/L` wraps focus; `Alt + J/K` focuses vertically; `Alt + Shift + H/J/K/L` moves columns/windows.
+- `Alt + 1–9` selects workspaces, `Alt + Shift + 1–9` moves windows; `Alt + D` returns to the last workspace; `Alt + Left/Right` selects adjacent workspaces.
+- `Alt + F` fullscreen; `Alt + Shift + F` toggles full column width within gaps; `Alt + Shift + Space` floats; `Alt + Shift + Q` closes; `Alt + S` tabs a column; `Alt + B` equalizes widths.
+- `Alt + Ctrl + H/L` steps width presets and `Alt + Ctrl + J/K` steps height presets, unlike Rift's continuous resizing.
+- `Alt + Shift + R` reloads; `Alt + Z` pauses; `Win + Ctrl + Escape` restores windows in emergencies.
+- whkd handles `Alt + Enter` for WezTerm and nine `ralt + shift + 1–9` bindings invoking `lwm move-to-workspace N`. LeopardWM 0.4.4 matches only left Alt and passes right Alt through as AltGr, so these bindings add right-Alt compatibility without source changes or global key remapping. Other WM bindings stay native.
+- YASB uses the official GlazeWM-compatible endpoint at localhost:6123, numeric workspace labels and app icons. Only occupied and current workspaces appear, with at most three app icons each; selected buttons retain their highlight on hover. Bar animation is 180ms; unused weather definitions and legacy Komorebi styles are removed. Do not share that port with GlazeWM.
+- MuMu main windows and Clash Party have tile rules; app permissions/window types can still prevent management.
+
+Login startup is managed by `run_onchange_after_windows-window-manager.ps1.tmpl`: official `lwm autostart enable` plus one current-user Run entry each for whkd and YASB, all using global Scoop executables. The old GlazeWM startup shortcut has been removed. Use `lwm doctor`, `lwm query hotkeys`, and `lwm stop` for diagnostics, bindings, and shutdown.
+
 ## GlazeWM
 
-Windows tiling window manager configuration for efficient window management and productivity.
+Retired; configuration is preserved under `archive/windows-window-managers/glazewm/` and is not deployed by chezmoi.
 
 ## YASB
 

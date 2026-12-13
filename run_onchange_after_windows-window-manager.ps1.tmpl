@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "windows" }}
+$ErrorActionPreference = 'Stop'
+$globalRoot = $env:SCOOP_GLOBAL
+if (!$globalRoot) { $globalRoot = [Environment]::GetEnvironmentVariable('SCOOP_GLOBAL', 'Machine') }
+if (!$globalRoot) { throw 'SCOOP_GLOBAL must identify the global Scoop installation.' }
+$lwm = Join-Path $globalRoot 'apps/leopardwm/current/lwm.exe'
+$whkd = Join-Path $globalRoot 'apps/whkd/current/whkd.exe'
+$yasb = Join-Path $globalRoot 'apps/yasb/current/yasb.exe'
+foreach ($executable in @($lwm, $whkd, $yasb)) {
+    if (!(Test-Path -LiteralPath $executable)) { throw "Missing globally installed executable: $executable" }
+}
+& $lwm autostart enable
+if ($LASTEXITCODE -ne 0) { throw 'Failed to enable official LeopardWM autostart.' }
+$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+if (!(Test-Path -LiteralPath $runKey)) { New-Item -Path $runKey | Out-Null }
+New-ItemProperty -Path $runKey -Name 'whkd' -Value ('"' + $whkd + '"') -PropertyType String -Force | Out-Null
+New-ItemProperty -Path $runKey -Name 'YASB' -Value ('"' + $yasb + '"') -PropertyType String -Force | Out-Null
+{{- end }}

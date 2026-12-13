@@ -1,8 +1,9 @@
 # Ignore Windows-only configs on non-Windows systems
-# glazewm & yasb config
+# LeopardWM, whkd and YASB config
 {{ if ne .chezmoi.os "windows" }}
-.glzr/
-.glzr/**
+AppData/Roaming/leopardwm/
+AppData/Roaming/leopardwm/**
+.config/whkdrc
 .config/yasb/
 .config/yasb/**
 {{ end }}
