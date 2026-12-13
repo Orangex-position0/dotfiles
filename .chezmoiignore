@@ -4,6 +4,8 @@
 AppData/Roaming/leopardwm/
 AppData/Roaming/leopardwm/**
 .config/whkdrc
+.config/leopardwm/
+.config/leopardwm/**
 .config/yasb/
 .config/yasb/**
 {{ end }}

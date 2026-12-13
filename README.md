@@ -57,13 +57,15 @@ Windows uses official LeopardWM 0.4.4 with YASB, aligned with `dot_config/rift/c
 - `Alt + H/L` wraps focus; `Alt + J/K` focuses vertically; `Alt + Shift + H/J/K/L` moves columns/windows.
 - `Alt + 1–9` selects workspaces, `Alt + Shift + 1–9` moves windows; `Alt + D` returns to the last workspace; `Alt + Left/Right` selects adjacent workspaces.
 - `Alt + F` fullscreen; `Alt + Shift + F` toggles full column width within gaps; `Alt + Shift + Space` floats; `Alt + Shift + Q` closes; `Alt + S` tabs a column; `Alt + B` equalizes widths.
-- `Alt + Ctrl + H/L` steps width presets and `Alt + Ctrl + J/K` steps height presets, unlike Rift's continuous resizing.
+- Alt + Ctrl + H/L changes column width by 50px; Alt + Ctrl + J/K still steps height presets.
 - `Alt + Shift + R` reloads; `Alt + Z` pauses; `Win + Ctrl + Escape` restores windows in emergencies.
-- whkd handles `Alt + Enter` for WezTerm and nine `ralt + shift + 1–9` bindings invoking `lwm move-to-workspace N`. LeopardWM 0.4.4 matches only left Alt and passes right Alt through as AltGr, so these bindings add right-Alt compatibility without source changes or global key remapping. Other WM bindings stay native.
+- whkd mirrors existing Alt actions for right Alt, and handles 50px width changes and terminal launch. Right-Alt H/L uses .config/leopardwm/focus-cycle.cs to invoke official FocusPrev/FocusNext IPC, preserving column/window traversal and wraparound; other bindings use the official CLI.
 - YASB uses the official GlazeWM-compatible endpoint at localhost:6123, numeric workspace labels and app icons. Only occupied and current workspaces appear, with at most three app icons each; selected buttons retain their highlight on hover. Bar animation is 180ms; unused weather definitions and legacy Komorebi styles are removed. Do not share that port with GlazeWM.
 - MuMu main windows and Clash Party have tile rules; app permissions/window types can still prevent management.
 
 Login startup is managed by `run_onchange_after_windows-window-manager.ps1.tmpl`: official `lwm autostart enable` plus one current-user Run entry each for whkd and YASB, all using global Scoop executables. The old GlazeWM startup shortcut has been removed. Use `lwm doctor`, `lwm query hotkeys`, and `lwm stop` for diagnostics, bindings, and shutdown.
+
+Automatic single-column expansion, continuous height resizing and orientation switching remain unmatched. Use Alt + Shift + F for a full-width column. Three-finger gestures are skipped on this desktop without a touchpad. The focus bridge is built on demand with the Windows compiler under global Scoop persist/leopardwm-tools to avoid per-keypress PowerShell startup.
 
 ## GlazeWM
 

@@ -57,13 +57,15 @@ Windows 使用官方 LeopardWM 0.4.4 + YASB，参考 `dot_config/rift/config.tom
 - `Alt + H/L` 首尾循环焦点，`Alt + J/K` 列内上下聚焦；`Alt + Shift + H/J/K/L` 移动列或列内窗口。
 - `Alt + 1–9` 切换工作区，`Alt + Shift + 1–9` 移动窗口；`Alt + D` 返回上一工作区，`Alt + Left/Right` 切换相邻工作区。
 - `Alt + F` 全屏，`Alt + Shift + F` 切换满宽列（仍保留布局间隙），`Alt + Shift + Space` 浮动，`Alt + Shift + Q` 关闭；`Alt + S` 切换列标签，`Alt + B` 均分列宽。
-- `Alt + Ctrl + H/L` 减小/增大宽度预设，`Alt + Ctrl + J/K` 增大/减小高度预设：与 Rift 连续调整尺寸有差异。
+- Alt + Ctrl + H/L 每次缩小/增大列宽 50px；Alt + Ctrl + J/K 仍按高度预设步进。
 - `Alt + Shift + R` 重载 LeopardWM，`Alt + Z` 暂停；`Win + Ctrl + Escape` 紧急恢复窗口。
-- whkd 处理 `Alt + Enter` 启动 WezTerm，并补充 `ralt + shift + 1–9` 调用 `lwm move-to-workspace N`。LeopardWM 0.4.4 内置快捷键只认左 Alt，右 Alt 被作为 AltGr 放行，因此用这九条兼容绑定支持右侧修饰键，不修改源码或全局重映射右 Alt。其余窗口操作由 LeopardWM 处理。
+- whkd 为现有 Alt 动作提供完整右 Alt 对应绑定，并处理双方的 50px 宽度调整和终端启动。右 Alt 的 H/L 通过 .config/leopardwm/focus-cycle.cs 调用官方 IPC 的 FocusPrev/FocusNext，保留跨列、列内和首尾循环；其他动作调用官方 CLI。
 - YASB 使用官方 GlazeWM 兼容端点（localhost:6123）及其工作区组件，数字标签保留，启用应用图标；组件仅显示已占用工作区与当前工作区；每个工作区最多 3 个应用图标，当前工作区悬停仍保留高亮。栏动画为 180ms，未使用的天气定义和旧 Komorebi 样式已清理。端点不能与 GlazeWM 使用同一端口。
 - MuMu 主窗口设置 tile 规则；Clash Party 也有 tile 规则，但是否可平铺仍受进程权限和窗口类型限制。
 
 登录自启由 `run_onchange_after_windows-window-manager.ps1.tmpl` 管理：LeopardWM 使用官方 `lwm autostart enable`，whkd 和 YASB 各保留一个当前用户 Run 入口，均指向全局 Scoop 安装。GlazeWM 的旧启动快捷方式已移除。`lwm doctor` 检查运行状态，`lwm query hotkeys` 检查实际绑定，`lwm stop` 停止。
+
+单列自动铺满、连续高度调整与滚动方向切换暂未复刻；满宽列使用 Alt + Shift + F。本机为无触控板台式机，跳过三指手势。循环焦点桥由 Windows 自带编译器按需构建到全局 Scoop 的 persist/leopardwm-tools，避免每次按键启动 PowerShell。
 
 ## GlazeWM
 

@@ -1,14 +1,51 @@
-# LeopardWM handles native WM bindings; whkd adds terminal and right-Alt compatibility.
+# Left Alt uses LeopardWM; right Alt mirrors the same native actions via whkd.
+# Generic Alt+Enter is handled here for either side.
 .shell cmd
 alt + return : start "" wezterm.exe start
 
-# LeopardWM 0.4.4 deliberately excludes Right Alt from native shortcuts.
-ralt + shift + 1 : lwm move-to-workspace 1
-ralt + shift + 2 : lwm move-to-workspace 2
-ralt + shift + 3 : lwm move-to-workspace 3
-ralt + shift + 4 : lwm move-to-workspace 4
-ralt + shift + 5 : lwm move-to-workspace 5
-ralt + shift + 6 : lwm move-to-workspace 6
-ralt + shift + 7 : lwm move-to-workspace 7
-ralt + shift + 8 : lwm move-to-workspace 8
-ralt + shift + 9 : lwm move-to-workspace 9
+ralt + h : "D:\GlobalScoopApps\persist\leopardwm-tools\focus-cycle.exe" previous
+ralt + l : "D:\GlobalScoopApps\persist\leopardwm-tools\focus-cycle.exe" next
+ralt + j : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus down
+ralt + k : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus up
+ralt + shift + h : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move left
+ralt + shift + l : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move right
+ralt + shift + j : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-window down
+ralt + shift + k : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-window up
+ralt + r : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" cycle-width
+ralt + ctrl + h : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" resize --delta=-50
+ralt + ctrl + l : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" resize --delta=50
+ralt + ctrl + j : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" cycle-height-up
+ralt + ctrl + k : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" cycle-height-down
+ralt + f : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-fullscreen
+ralt + shift + f : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" maximize-column
+ralt + shift + space : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-floating
+ralt + shift + q : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" close-window
+ralt + d : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-last
+ralt + left : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-prev
+ralt + right : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-next
+ralt + s : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-tabbed
+ralt + b : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" equalize-widths
+ralt + shift + r : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" reload
+ralt + z : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-pause
+ralt + 1 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 1
+ralt + shift + 1 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 1
+ralt + 2 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 2
+ralt + shift + 2 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 2
+ralt + 3 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 3
+ralt + shift + 3 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 3
+ralt + 4 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 4
+ralt + shift + 4 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 4
+ralt + 5 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 5
+ralt + shift + 5 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 5
+ralt + 6 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 6
+ralt + shift + 6 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 6
+ralt + 7 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 7
+ralt + shift + 7 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 7
+ralt + 8 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 8
+ralt + shift + 8 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 8
+ralt + 9 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace 9
+ralt + shift + 9 : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move-to-workspace 9
+
+# Pixel width adjustments use official CLI for both Alt sides.
+lalt + ctrl + h : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" resize --delta=-50
+lalt + ctrl + l : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" resize --delta=50

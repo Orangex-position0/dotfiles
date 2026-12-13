@@ -153,6 +153,7 @@ focus_follows_mouse = false
 # fullscreen_follows_focus = true
 
 [hotkeys]
+disabled = ["cycle_width_down", "cycle_width_up"]
 # Rift bindings; unbound official defaults are merged by LeopardWM.
 "Alt+H" = "focus_prev"
 "Alt+L" = "focus_next"
@@ -163,8 +164,8 @@ focus_follows_mouse = false
 "Alt+Shift+J" = "move_window_down"
 "Alt+Shift+K" = "move_window_up"
 "Alt+R" = "cycle_width"
-"Alt+Ctrl+H" = "cycle_width_down"
-"Alt+Ctrl+L" = "cycle_width_up"
+
+
 "Alt+Ctrl+J" = "cycle_height_up"
 "Alt+Ctrl+K" = "cycle_height_down"
 "Alt+F" = "toggle_fullscreen"
