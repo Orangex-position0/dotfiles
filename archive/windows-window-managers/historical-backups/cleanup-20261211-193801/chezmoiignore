@@ -1,0 +1,41 @@
+# Ignore Windows-only configs on non-Windows systems
+# glazewm & yasb config
+{{ if ne .chezmoi.os "windows" }}
+.glzr/
+.glzr/**
+.config/yasb/
+.config/yasb/**
+{{ end }}
+.config/yazi/plugins/
+.config/yazi/plugins/**
+.config/yazi/flavors/
+.config/yazi/flavors/**
+.config/yazi/cache/
+.config/yazi/cache/**
+.config/yazi/state.toml
+
+
+# Ignore macOS-only configs on non-macOS systems
+# Sketchybar & Aerospace
+{{ if ne .chezmoi.os "darwin" }}
+.config/sketchybar/
+.config/sketchybar/**
+.config/aerospace/
+.config/aerospace/**
+.config/rift/
+.config/rift/**
+{{ end }}
+
+# 忽略所有 Claude Code 的打包 skill 文件
+.claude/skills/*.skill
+
+# Zed editor config - 各平台只保留对应路径
+{{- if ne .chezmoi.os "windows" }}
+AppData/Roaming/Zed/
+AppData/Roaming/Zed/**
+{{- end }}
+
+{{- if eq .chezmoi.os "windows" }}
+.config/zed/
+.config/zed/**
+{{- end }}

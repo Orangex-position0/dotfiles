@@ -39,3 +39,7 @@ AppData/Roaming/Zed/**
 .config/zed/
 .config/zed/**
 {{- end }}
+
+# Archived configurations are versioned for recovery, never deployed.
+archive/
+archive/**

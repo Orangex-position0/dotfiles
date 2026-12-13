@@ -120,3 +120,4 @@ These configurations are personalized for my workflow. Feel free to fork and ada
 
 No repository-wide `LICENSE` file is currently present. Do not assume an MIT license; confirm applicable permissions before redistribution.
 
+Retired window-manager configurations, helper scripts, and historical versions are preserved in [archive/windows-window-managers](archive/windows-window-managers/) for recovery. The directory is excluded by `.chezmoiignore` and is never deployed; `komorebi.json` and `glazewm/config.yaml` contain the pre-cleanup configuration snapshots.

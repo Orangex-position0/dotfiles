@@ -119,3 +119,5 @@ bash scripts/install-hooks.sh
 ## 许可证
 
 目前仓库根目录没有统一的 `LICENSE` 文件。请勿默认按 MIT 许可使用；再分发前应确认适用的授权。
+
+旧窗口管理器的配置、辅助脚本及历史版本保存在 [archive/windows-window-managers](archive/windows-window-managers/)，仅供恢复参考。该目录由 `.chezmoiignore` 排除，不会部署；其中 `komorebi.json` 和 `glazewm/config.yaml` 是清理前的配置快照。

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "app_specific_configuration_path": "$Env:USERPROFILE/applications.json",
+  "window_hiding_behaviour": "Cloak",
+  "cross_monitor_move_behaviour": "Insert",
+  "default_workspace_padding": 4,
+  "default_container_padding": 4,
+  "border": false,
+  "border_width": 0,
+  "border_offset": 0,
+  "theme": {
+    "palette": "Base16",
+    "name": "Ashes",
+    "unfocused_border": "Base03",
+    "bar_accent": "Base0D"
+  },
+  "monitors": [
+    {
+      "workspaces": [
+        {
+          "name": "1",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "2",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "3",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "4",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "5",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "6",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "7",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "8",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        },
+        {
+          "name": "9",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1,
+              "center_focused_column": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "mouse_follows_focus": false,
+  "animation": {
+    "enabled": true,
+    "duration": 100,
+    "fps": 60,
+    "style": "EaseOutCubic"
+  },
+  "layered_applications": [
+    {
+      "kind": "Exe",
+      "id": "ChatGPT.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "wezterm-gui.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "mindwtr.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Clash Party.exe",
+      "matching_strategy": "Equals"
+    }
+  ],
+  "window_handling_behaviour": "Async",
+  "manage_rules": [
+    [
+      {
+        "kind": "Exe",
+        "id": "MuMuNxMain.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Class",
+        "id": "Qt5156QWindowIcon",
+        "matching_strategy": "Equals"
+      }
+    ],
+    [
+      {
+        "kind": "Exe",
+        "id": "MuMuNxDevice.exe",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Class",
+        "id": "Qt5156QWindowIcon",
+        "matching_strategy": "Equals"
+      }
+    ]
+  ]
+}

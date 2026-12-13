@@ -1,0 +1,49 @@
+{
+  "version": "2026-10-30",
+  "description": "A tiling window manager for Windows (nightly builds)",
+  "homepage": "https://github.com/LGUG2Z/komorebi",
+  "license": {
+    "identifier": "Komorebi",
+    "url": "https://github.com/LGUG2Z/komorebi/blob/master/LICENSE.md"
+  },
+  "notes": "Check out the quickstart guide on https://lgug2z.github.io/komorebi",
+  "suggest": {
+    "whkd": "extras/whkd",
+    "autohotkey": "extras/autohotkey"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/LGUG2Z/komorebi/releases/download/nightly/komorebi-nightly-x86_64-pc-windows-msvc.zip",
+      "hash": "154f6ddcd0afb362804beb59d8891becc1de9029de260a52674f4b792699a77b"
+    },
+    "arm64": {
+      "url": "https://github.com/LGUG2Z/komorebi/releases/download/nightly/komorebi-nightly-aarch64-pc-windows-msvc.zip",
+      "hash": "b189069347855dc7e978cab6d89112c1da59a3137d2e93ab7048304f0fa4932c"
+    }
+  },
+  "bin": [
+    "komorebi.exe",
+    "komorebic.exe",
+    "komorebic-no-console.exe",
+    "komorebi-gui.exe",
+    "komorebi-bar.exe"
+  ],
+  "checkver": {
+    "github": "https://api.github.com/repos/LGUG2Z/komorebi/releases/tags/nightly",
+    "jsonpath": "$.body",
+    "regex": "nightly \\((\\d{4}-\\d{2}-\\d{2})\\)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/LGUG2Z/komorebi/releases/download/nightly/komorebi-nightly-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/LGUG2Z/komorebi/releases/download/nightly/komorebi-nightly-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/checksums.txt"
+    }
+  }
+}
