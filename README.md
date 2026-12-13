@@ -53,7 +53,7 @@ IdeaVim configuration for JetBrains IDEs (IntelliJ IDEA, PyCharm, etc.) with cus
 Windows uses official LeopardWM 0.4.4 with YASB, aligned with `dot_config/rift/config.toml`. Install with `scoop install -g extras/leopardwm extras/whkd extras/yasb`. Chezmoi deploys the official TOML at `AppData/Roaming/leopardwm/config/config.toml` to `%APPDATA%/leopardwm/config/config.toml` on Windows only. Komorebi stable/nightly and GlazeWM have been uninstalled; their old configurations are archived and no longer deployed.
 
 - Native widths `[0.5, 0.9, 1.0]`, default 90%; `Alt + R` cycles without a helper script.
-- Centered focus with `center_past_edges = false` clamps first/last columns to content boundaries; 8 logical-pixel gaps and 100ms ease-out animation.
+- `centering_mode = "just_in_view"` keeps fully visible columns stationary on focus changes and scrolls only to reveal an off-screen column; `center_past_edges = false` clamps scrolling to content boundaries; 8 logical-pixel gaps and 100ms ease-out animation.
 - `Alt + H/L` wraps focus; `Alt + J/K` focuses vertically; `Alt + Shift + H/J/K/L` moves columns/windows.
 - `Alt + 1–9` selects workspaces, `Alt + Shift + 1–9` moves windows; `Alt + D` returns to the last workspace; `Alt + Left/Right` selects adjacent workspaces.
 - `Alt + F` fullscreen; `Alt + Shift + F` toggles full column width within gaps; `Alt + Shift + Space` floats; `Alt + Shift + Q` closes; `Alt + S` tabs a column; `Alt + B` equalizes widths.
