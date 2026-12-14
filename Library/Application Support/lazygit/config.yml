@@ -1,0 +1,15 @@
+gui:
+  # stuff relating to the UI
+  screenMode: 'normal'
+  language: 'en' # the UI language is English
+  border: "rounded"
+  showBottomLine: true
+  commitlength:
+    show: true
+  nerdFontsVersion: "3" # display icons if you use Nerd Fonts(可展示icon图标，前提是使用Nerd Fonts字体类型)
+# Configuring File Editing(配置文件编辑)
+os:
+  editPreset: 'nvim'
+git:
+
+#Custom git log command(自定义git日志命令)

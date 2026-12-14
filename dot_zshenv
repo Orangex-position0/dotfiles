@@ -1,0 +1,21 @@
+# 配置文件路径
+export ZDOTDIR="$HOME/.config/zsh"
+
+# PATH 配置
+export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+
+# 语言环境
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+
+# 编辑器设置
+export EDITOR="vim"  # 简单的文本编辑任务
+export VISUAL="code" # 可视化编辑任务
+
+# 分页器
+export PAGER="less"
+export LESS="-R"
+. "$HOME/.cargo/env"
+
+# uv
+export PATH="/Users/chengzixu/.local/bin:$PATH"

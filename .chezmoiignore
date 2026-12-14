@@ -27,6 +27,8 @@ AppData/Roaming/leopardwm/**
 .config/aerospace/**
 .config/rift/
 .config/rift/**
+Library/Application Support/lazygit/
+Library/Application Support/lazygit/**
 {{ end }}
 
 # 忽略所有 Claude Code 的打包 skill 文件
@@ -46,3 +48,5 @@ AppData/Roaming/Zed/**
 # Archived configurations are versioned for recovery, never deployed.
 archive/
 archive/**
+
+.config/zsh/env.local.zsh
