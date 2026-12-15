@@ -1,6 +1,5 @@
 gui:
   # stuff relating to the UI
-  screenMode: 'normal'
   language: 'en' # the UI language is English
   border: "rounded"
   showBottomLine: true

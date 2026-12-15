@@ -11,13 +11,13 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 | Source | Target | Purpose |
 | --- | --- | --- |
 | `dot_zshrc` | `.zshrc` | Zsh initialization and proxy helpers |
-| `dot_config/symlink_zsh` | `.config/zsh` (symlink) | Link to an external Zsh configuration |
+| `dot_zshenv`, `dot_config/zsh/` | `.zshenv`, `.config/zsh/` | macOS Zsh configuration |
 | `dot_config/aerospace/` | `.config/aerospace/` | AeroSpace window manager for macOS |
 | `dot_config/sketchybar/` | `.config/sketchybar/` | SketchyBar for macOS |
-| `dot_config/yazi/` | `.config/yazi/` | Yazi file manager |
+| `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi file manager |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast settings |
 | `dot_config/yasb/` | `.config/yasb/` | YASB status bar for Windows |
-| `dot_glzr/glazewm/` | `.glzr/glazewm/` | GlazeWM window manager for Windows |
+| `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | LeopardWM window manager for Windows |
 | `dot_config/zed/*.tmpl` | `.config/zed/` | Zed settings and keymap for macOS/Linux |
 | `AppData/Roaming/Zed/*.tmpl` | `AppData/Roaming/Zed/` | Zed settings and keymap for Windows |
 | `dot_ideavimrc` | `.ideavimrc` | Main IdeaVim configuration |
@@ -27,7 +27,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 
 `README*.md`, `docs/`, `keyboard-layouts/` and `scripts/` are also currently managed and can be copied into the target directory. They are not excluded by `.chezmoiignore`.
 
-`.chezmoiignore` deploys AeroSpace and SketchyBar only on macOS, GlazeWM and YASB only on Windows, and Zed to the platform-specific path. Check `chezmoi managed` before applying.
+`.chezmoiignore` deploys zsh, AeroSpace, SketchyBar, Rift, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
 
 ## Claude Code Configuration
 
@@ -43,6 +43,14 @@ Cross-platform Zed editor configuration using chezmoi's shared template mechanis
 - **macOS / Linux:** `~/.config/zed/`
 
 Edit `.chezmoitemplates/zed-settings.json` and `.chezmoitemplates/zed-keymap.json` for shared changes. Preview with `chezmoi diff`, then run `chezmoi apply` to deploy on the current machine. Both platform templates use these shared files; other machines receive changes after updating and applying the repository.
+
+## LazyGit, Yazi, and mise
+
+LazyGit and Yazi use shared templates under `.chezmoitemplates/`. On macOS, LazyGit uses `~/Library/Application Support/lazygit/config.yml`; on Windows it uses `%LOCALAPPDATA%/lazygit/config.yml`; on Linux it uses `~/.config/lazygit/config.yml`. Check the effective path using `lazygit --print-config-dir`.
+
+Yazi uses `~/.config/yazi/` on macOS and Linux, and `%APPDATA%/yazi/config/` on Windows. After applying the config, run `ya pkg install` to restore the packages pinned in `package.toml`.
+
+Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared; the Python 3 entry points and the manual `restore-mise` command are macOS-specific.
 
 ## IdeaVim
 

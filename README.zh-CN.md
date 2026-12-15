@@ -11,13 +11,13 @@
 | Source | Target | 用途 |
 | --- | --- | --- |
 | `dot_zshrc` | `.zshrc` | Zsh 初始化和代理辅助函数 |
-| `dot_config/symlink_zsh` | `.config/zsh`（符号链接） | 指向外部 Zsh 配置 |
+| `dot_zshenv`、`dot_config/zsh/` | `.zshenv`、`.config/zsh/` | macOS 的 zsh 配置 |
 | `dot_config/aerospace/` | `.config/aerospace/` | macOS 的 AeroSpace 窗口管理器 |
 | `dot_config/sketchybar/` | `.config/sketchybar/` | macOS 的 SketchyBar 状态栏 |
-| `dot_config/yazi/` | `.config/yazi/` | Yazi 文件管理器 |
+| `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi 文件管理器 |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast 设置 |
 | `dot_config/yasb/` | `.config/yasb/` | Windows 的 YASB 状态栏 |
-| `dot_glzr/glazewm/` | `.glzr/glazewm/` | Windows 的 GlazeWM 窗口管理器 |
+| `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | Windows 的 LeopardWM 窗口管理器 |
 | `dot_config/zed/*.tmpl` | `.config/zed/` | macOS/Linux 的 Zed 设置和快捷键 |
 | `AppData/Roaming/Zed/*.tmpl` | `AppData/Roaming/Zed/` | Windows 的 Zed 设置和快捷键 |
 | `dot_ideavimrc` | `.ideavimrc` | IdeaVim 主配置 |
@@ -27,7 +27,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-`.chezmoiignore` 仅在 macOS 部署 AeroSpace 和 SketchyBar，仅在 Windows 部署 GlazeWM 和 YASB，并按平台部署 Zed 路径。应用前可用 `chezmoi managed` 核对。
+`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Rift 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 
@@ -43,6 +43,14 @@ Claude Code 配置、规则和技能已交由独立仓库管理。当前 chezmoi
 - **macOS / Linux:** `~/.config/zed/`
 
 共享配置请编辑 `.chezmoitemplates/zed-settings.json` 和 `.chezmoitemplates/zed-keymap.json`。用 `chezmoi diff` 预览，再执行 `chezmoi apply` 部署到当前机器。两个平台的模板引用同一组共享文件；其他机器需要更新仓库并应用后才会生效。
+
+## LazyGit、Yazi 和 mise
+
+LazyGit 和 Yazi 的公共配置放在 `.chezmoitemplates/`。LazyGit 在 macOS 使用 `~/Library/Application Support/lazygit/config.yml`，在 Windows 使用 `%LOCALAPPDATA%/lazygit/config.yml`，在 Linux 使用 `~/.config/lazygit/config.yml`。可用 `lazygit --print-config-dir` 核对实际路径。
+
+Yazi 在 macOS 和 Linux 使用 `~/.config/yazi/`，在 Windows 使用 `%APPDATA%/yazi/config/`。部署后手动运行 `ya pkg install`，恢复 `package.toml` 锁定的插件和主题。
+
+Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享，Python 3 入口和手动执行的 `restore-mise` 仅用于 macOS。
 
 ## IdeaVim
 

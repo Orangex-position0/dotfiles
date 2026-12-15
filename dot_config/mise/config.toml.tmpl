@@ -1,0 +1,11 @@
+[tools]
+bun = "1.3.6"
+go = "1.25.0"
+java = "temurin-21.0.9"
+maven = "3.9.12"
+node = "26.13.0"
+uv = "0.11.18"
+{{ if eq .chezmoi.os "darwin" }}
+[env]
+_.path = [{ path = "{{ "{{ mise_config_dir }}" }}/python3-bin", position = "append" }]
+{{ end -}}

@@ -19,7 +19,6 @@ AppData/Roaming/leopardwm/**
 
 
 # Ignore macOS-only configs on non-macOS systems
-# Sketchybar & Aerospace
 {{ if ne .chezmoi.os "darwin" }}
 .config/sketchybar/
 .config/sketchybar/**
@@ -27,9 +26,39 @@ AppData/Roaming/leopardwm/**
 .config/aerospace/**
 .config/rift/
 .config/rift/**
+.config/tinycast/
+.config/tinycast/**
+.zshenv
+.zshrc
+.config/zsh/
+.config/zsh/**
+.local/bin/restore-mise
 Library/Application Support/lazygit/
 Library/Application Support/lazygit/**
 {{ end }}
+
+{{ if ne .chezmoi.os "windows" }}
+AppData/Local/lazygit/
+AppData/Local/lazygit/**
+AppData/Roaming/yazi/
+AppData/Roaming/yazi/**
+{{ end }}
+{{ if eq .chezmoi.os "windows" }}
+.config/yazi/
+.config/yazi/**
+{{ end }}
+{{ if ne .chezmoi.os "linux" }}
+.config/lazygit/
+.config/lazygit/**
+{{ end }}
+
+AppData/Roaming/yazi/config/plugins/
+AppData/Roaming/yazi/config/plugins/**
+AppData/Roaming/yazi/config/flavors/
+AppData/Roaming/yazi/config/flavors/**
+AppData/Roaming/yazi/config/cache/
+AppData/Roaming/yazi/config/cache/**
+AppData/Roaming/yazi/config/state.toml
 
 # 忽略所有 Claude Code 的打包 skill 文件
 .claude/skills/*.skill
