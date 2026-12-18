@@ -27,7 +27,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 
 `README*.md`, `docs/`, `keyboard-layouts/` and `scripts/` are also currently managed and can be copied into the target directory. They are not excluded by `.chezmoiignore`.
 
-`.chezmoiignore` deploys zsh, AeroSpace, SketchyBar, Rift, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
+`.chezmoiignore` deploys zsh, AeroSpace, SketchyBar, Paneru, Rift, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
 
 ## Claude Code Configuration
 
@@ -106,7 +106,9 @@ chezmoi apply
 
 Back up existing files before applying. These are personal configurations: `.zshrc` includes a machine-specific Miniconda path, Homebrew plugin loading and proxy port `7897`. Chezmoi deploys `.zshenv` and the files in `~/.config/zsh` directly. Run `restore-mise` manually after applying the configuration when setting up mise tools.
 
-The SketchyBar configuration uses SbarLua. Before applying it, install AeroSpace, SketchyBar, `Hack Nerd Font`, and `sketchybar-app-font`, and provide a compatible Lua interpreter at `~/.local/bin/lua-sketchybar` and SbarLua module at `~/.local/share/sketchybar_lua/sketchybar.so`. Chezmoi does not manage the interpreter or module. Legacy shell plugins have been removed from the source.
+The SketchyBar configuration uses SbarLua. Before applying it, install Paneru, SketchyBar, jq, `Hack Nerd Font`, and `sketchybar-app-font`, and provide a compatible Lua interpreter at `~/.local/bin/lua-sketchybar` and SbarLua module at `~/.local/share/sketchybar_lua/sketchybar.so`. Chezmoi does not manage the interpreter or module. Legacy shell plugins have been removed from the source.
+
+SketchyBar reads Paneru virtual workspaces through a macOS LaunchAgent. After the first deployment, start Paneru and SketchyBar, then load the agent once with `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"`.
 
 ## Daily Maintenance
 

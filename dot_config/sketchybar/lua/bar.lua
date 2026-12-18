@@ -37,8 +37,8 @@ sbar.default({
   icon = { font = "Hack Nerd Font:Bold:14.0", color = color.text },
   label = { font = "SF Pro:Semibold:13.0", color = color.text },
 })
-sbar.add("event", "rift_workspace_changed")
-sbar.add("event", "rift_windows_changed")
+local paneru = "/opt/homebrew/bin/paneru"
+sbar.add("event", "paneru_spaces_changed")
 
 local spaces = {}
 local left_members = {}
@@ -46,7 +46,7 @@ for sid = 1, 9 do
   local name = "space." .. sid
   local item = sbar.add("item", name, {
     position = "left",
-    click_script = "/opt/homebrew/bin/rift-cli execute workspace switch " .. (sid - 1),
+    click_script = paneru .. " send-cmd window virtualnum " .. sid,
     icon = { string = tostring(sid), color = color.muted,
       padding_left = 6, padding_right = 6 },
     label = { drawing = false, font = "sketchybar-app-font:Regular:14.0",
@@ -156,48 +156,66 @@ sbar.add("bracket", "left_island", left_members, { background = island })
 sbar.add("bracket", "right_island", { "clock", "cpu", "memory", "volume", "battery" }, { background = island })
 
 local observer = sbar.add("item", "workspace_observer", { drawing = false, updates = true, update_freq = 60 })
-local function update_spaces()
-  sbar.exec("/opt/homebrew/bin/rift-cli query workspaces", function(workspaces)
-    if type(workspaces) ~= "table" then return end
-    local focused
-    local apps = {}
-    local seen = {}
-    local occupied = {}
-    for _, workspace in ipairs(workspaces) do
-      local sid = tonumber(workspace.index)
-      if sid then
-        sid = sid + 1
-        if workspace.is_focused then focused = sid end
-        occupied[sid] = occupied[sid] or (tonumber(workspace.window_count) or 0) > 0
-        apps[sid] = apps[sid] or {}
-        seen[sid] = seen[sid] or {}
-        for _, window in ipairs(workspace.windows or {}) do
-          local app = window.app_name
-          if window.is_focused and workspace.is_focused then
-            front_app:set({ label = { string = app or "" } })
-          end
-          local glyph = app_icons[app]
-          if glyph and not seen[sid][glyph] and #apps[sid] < 2 then
-            apps[sid][#apps[sid] + 1] = glyph
-            seen[sid][glyph] = true
-          end
-        end
+local displayed = {}
+local refreshing = false
+local refresh_pending = false
+
+local function render_spaces(state)
+  if type(state) ~= "table" or type(state.active) ~= "table"
+    or type(state.virtual_workspaces) ~= "table" then return end
+
+  local rows = {}
+  for _, workspace in ipairs(state.virtual_workspaces) do
+    if workspace.native_workspace_id == state.active.native_workspace_id then
+      rows[workspace.number] = workspace.windows
+    end
+  end
+
+  for sid, item in ipairs(spaces) do
+    local active = sid == state.active.virtual_workspace_number
+    local windows = rows[sid] or {}
+    local visible = active or #windows > 0
+    local apps, seen = {}, {}
+    for _, window in ipairs(windows) do
+      local glyph = app_icons[window.app_name]
+      if glyph and not seen[glyph] then
+        apps[#apps + 1] = glyph
+        seen[glyph] = true
+        if #apps == 2 then break end
       end
     end
-    for sid, item in ipairs(spaces) do
-      local active = sid == focused
-      local glyphs = apps[sid] and table.concat(apps[sid], " ") or ""
+
+    local glyphs = table.concat(apps, " ")
+    local previous = displayed[sid]
+    if not previous or previous.active ~= active
+      or previous.visible ~= visible or previous.glyphs ~= glyphs then
+      displayed[sid] = { active = active, visible = visible, glyphs = glyphs }
       item:set({
-        drawing = active or occupied[sid] == true,
+        drawing = visible,
         background = { drawing = active },
         icon = { color = active and color.text or color.muted },
         label = { drawing = glyphs ~= "", string = glyphs },
       })
     end
+  end
+end
+
+local function update_spaces()
+  if refreshing then
+    refresh_pending = true
+    return
+  end
+  refreshing = true
+  sbar.exec(paneru .. " query state 2>/dev/null", function(state)
+    render_spaces(state)
+    refreshing = false
+    if refresh_pending then
+      refresh_pending = false
+      update_spaces()
+    end
   end)
 end
-observer:subscribe({ "rift_workspace_changed", "rift_windows_changed", "front_app_switched",
-  "space_windows_change", "system_woke", "routine", "forced" }, update_spaces)
+observer:subscribe({ "paneru_spaces_changed", "system_woke", "routine", "forced" }, update_spaces)
 
 sbar.hotload(true)
 sbar.end_config()

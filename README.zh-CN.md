@@ -27,7 +27,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Rift 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
+`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Paneru、Rift 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 
@@ -106,7 +106,9 @@ chezmoi apply
 
 应用前请备份已有文件。这些是个人配置：`.zshrc` 包含本机 Miniconda 路径、Homebrew 插件加载和代理端口 `7897`；chezmoi 直接部署 `.zshenv` 和 `~/.config/zsh` 中的配置。需要安装 mise 工具时，在应用配置后手动运行 `restore-mise`。
 
-SketchyBar 配置使用 SbarLua。应用前需安装 AeroSpace、SketchyBar、`Hack Nerd Font`、`sketchybar-app-font`，并准备相互兼容的 Lua 解释器 `~/.local/bin/lua-sketchybar` 和 SbarLua 模块 `~/.local/share/sketchybar_lua/sketchybar.so`；后两者不由 chezmoi 管理。旧 shell 插件已从 source 移除。
+SketchyBar 配置使用 SbarLua。应用前需安装 Paneru、SketchyBar、jq、`Hack Nerd Font`、`sketchybar-app-font`，并准备相互兼容的 Lua 解释器 `~/.local/bin/lua-sketchybar` 和 SbarLua 模块 `~/.local/share/sketchybar_lua/sketchybar.so`；后两者不由 chezmoi 管理。旧 shell 插件已从 source 移除。
+
+SketchyBar 通过 macOS LaunchAgent 接收 Paneru 的虚拟工作区变化。首次部署后，启动 Paneru 和 SketchyBar，再运行一次 `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"` 加载该服务。
 
 ## 日常维护
 

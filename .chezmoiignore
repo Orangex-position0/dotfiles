@@ -26,6 +26,9 @@ AppData/Roaming/leopardwm/**
 .config/aerospace/**
 .config/rift/
 .config/rift/**
+.config/paneru/
+.config/paneru/**
+Library/LaunchAgents/local.sketchybar.paneru-events.plist
 .config/tinycast/
 .config/tinycast/**
 .zshenv
