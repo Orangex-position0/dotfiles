@@ -27,7 +27,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Paneru、Rift 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
+`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Paneru 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 
@@ -58,7 +58,7 @@ Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台
 
 ## LeopardWM
 
-Windows 使用官方 LeopardWM 0.4.4 + YASB，参考 `dot_config/rift/config.toml` 对齐滚动工作流。安装：`scoop install -g extras/leopardwm extras/whkd extras/yasb`。官方 TOML 配置由 `AppData/Roaming/leopardwm/config/config.toml` 部署到 `%APPDATA%/leopardwm/config/config.toml`，仅在 Windows 部署。旧 Komorebi stable/nightly 与 GlazeWM 已卸载；旧配置仅归档备份，不再部署。
+Windows 使用官方 LeopardWM 0.4.4 + YASB，参考 `archive/macos-window-managers/rift/config.toml` 对齐滚动工作流。安装：`scoop install -g extras/leopardwm extras/whkd extras/yasb`。官方 TOML 配置由 `AppData/Roaming/leopardwm/config/config.toml` 部署到 `%APPDATA%/leopardwm/config/config.toml`，仅在 Windows 部署。旧 Komorebi stable/nightly 与 GlazeWM 已卸载；旧配置仅归档备份，不再部署。
 
 - 内置独立列宽预设 `[0.5, 0.9, 1.0]`，默认 90%；`Alt + R` 原生循环，无列宽辅助脚本。
 - `centering_mode = "just_in_view"`、`center_past_edges = false`：已完整可见的列切换焦点时不滚动，超出视口时仅滚动到可见位置，首尾限制在内容边界；内外间隙 8 个逻辑像素。100ms ease-out 动画，系统关闭动画时仍尊重系统设置。
@@ -108,7 +108,7 @@ chezmoi apply
 
 SketchyBar 配置使用 SbarLua。应用前需安装 Paneru、SketchyBar、jq、`Hack Nerd Font`、`sketchybar-app-font`，并准备相互兼容的 Lua 解释器 `~/.local/bin/lua-sketchybar` 和 SbarLua 模块 `~/.local/share/sketchybar_lua/sketchybar.so`；后两者不由 chezmoi 管理。旧 shell 插件已从 source 移除。
 
-SketchyBar 通过 macOS LaunchAgent 接收 Paneru 的虚拟工作区变化。首次部署后，启动 Paneru 和 SketchyBar，再运行一次 `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"` 加载该服务。
+SketchyBar 通过 macOS LaunchAgent 接收 Paneru 的虚拟工作区变化。首次部署后，启动 Paneru 和 SketchyBar，再运行一次 `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"` 加载该服务。Rift 的旧配置保存在 [archive/macos-window-managers/rift](archive/macos-window-managers/rift/)。
 
 ## 日常维护
 

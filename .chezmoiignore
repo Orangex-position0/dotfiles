@@ -24,8 +24,6 @@ AppData/Roaming/leopardwm/**
 .config/sketchybar/**
 .config/aerospace/
 .config/aerospace/**
-.config/rift/
-.config/rift/**
 .config/paneru/
 .config/paneru/**
 Library/LaunchAgents/local.sketchybar.paneru-events.plist
