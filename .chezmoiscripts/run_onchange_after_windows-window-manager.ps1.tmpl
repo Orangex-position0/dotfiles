@@ -1,3 +1,12 @@
+{{/*
+用途 / Purpose
+配置 LeopardWM、whkd 和 YASB 的登录自启。Configure login startup for LeopardWM, whkd, and YASB.
+触发 / Trigger
+Windows 首次部署后运行，脚本渲染内容变化时重跑。Runs after the first Windows apply and when the rendered script changes.
+依赖与影响 / Requirements and effects
+需要全局 Scoop 安装，通过 lwm 和当前用户 Run 注册表项设置自启。
+Requires global Scoop installs. Enables startup through lwm and the current user's Run registry keys.
+*/}}
 {{- if eq .chezmoi.os "windows" }}
 $ErrorActionPreference = 'Stop'
 $globalRoot = $env:SCOOP_GLOBAL

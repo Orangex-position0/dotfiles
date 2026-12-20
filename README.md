@@ -71,7 +71,7 @@ Windows uses official LeopardWM 0.4.4 with YASB, aligned with `archive/macos-win
 - YASB uses the official GlazeWM-compatible endpoint at localhost:6123, numeric workspace labels and app icons. Only occupied and current workspaces appear, with at most three app icons each; selected buttons retain their highlight on hover. Bar animation is 180ms; unused weather definitions and legacy Komorebi styles are removed. Do not share that port with GlazeWM.
 - MuMu main windows and Clash Party have tile rules; app permissions/window types can still prevent management.
 
-Login startup is managed by `run_onchange_after_windows-window-manager.ps1.tmpl`: official `lwm autostart enable` plus one current-user Run entry each for whkd and YASB, all using global Scoop executables. The old GlazeWM startup shortcut has been removed. Use `lwm doctor`, `lwm query hotkeys`, and `lwm stop` for diagnostics, bindings, and shutdown.
+Login startup is managed by `.chezmoiscripts/run_onchange_after_windows-window-manager.ps1.tmpl`: official `lwm autostart enable` plus one current-user Run entry each for whkd and YASB, all using global Scoop executables. The old GlazeWM startup shortcut has been removed. Use `lwm doctor`, `lwm query hotkeys`, and `lwm stop` for diagnostics, bindings, and shutdown.
 
 Automatic single-column expansion, continuous height resizing and orientation switching remain unmatched. Use Alt + Shift + F for a full-width column. Three-finger gestures are skipped on this desktop without a touchpad. The focus bridge is built on demand with the Windows compiler under global Scoop persist/leopardwm-tools to avoid per-keypress PowerShell startup.
 

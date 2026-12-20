@@ -1,3 +1,12 @@
+{{/*
+用途 / Purpose
+编译 LeopardWM 的焦点切换辅助程序。Build the LeopardWM focus-cycle helper.
+触发 / Trigger
+Windows 部署后检查，辅助程序缺失或源码变化时编译。After a Windows apply, build when the binary is missing or its source changes.
+依赖与影响 / Requirements and effects
+需要全局 Scoop 路径和 .NET Framework C# 编译器，在 Scoop 的持久目录写入二进制和校验记录。
+Requires the global Scoop directory and the .NET Framework C# compiler. Writes the binary and checksum stamp to Scoop's persist directory.
+*/}}
 {{- if eq .chezmoi.os "windows" }}
 $ErrorActionPreference='Stop'
 $globalRoot=[Environment]::GetEnvironmentVariable('SCOOP_GLOBAL','Machine')
