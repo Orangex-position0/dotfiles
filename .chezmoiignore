@@ -33,7 +33,6 @@ Library/LaunchAgents/local.sketchybar.paneru-events.plist
 .zshrc
 .config/zsh/
 .config/zsh/**
-.local/bin/restore-mise
 Library/Application Support/lazygit/
 Library/Application Support/lazygit/**
 {{ end }}

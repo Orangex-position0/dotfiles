@@ -50,7 +50,7 @@ LazyGit and Yazi use shared templates under `.chezmoitemplates/`. On macOS, Lazy
 
 Yazi uses `~/.config/yazi/` on macOS and Linux, and `%APPDATA%/yazi/config/` on Windows. After applying the config, run `ya pkg install` to restore the packages pinned in `package.toml`.
 
-Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared; the Python 3 entry points and the manual `restore-mise` command are macOS-specific.
+Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms.
 
 ## IdeaVim
 
@@ -104,11 +104,35 @@ chezmoi diff
 chezmoi apply
 ```
 
-Back up existing files before applying. These are personal configurations: `.zshrc` includes a machine-specific Miniconda path, Homebrew plugin loading and proxy port `7897`. Chezmoi deploys `.zshenv` and the files in `~/.config/zsh` directly. Run `restore-mise` manually after applying the configuration when setting up mise tools.
+Back up existing files before applying. These are personal configurations: `.zshrc` includes a machine-specific Miniconda path, Homebrew plugin loading and proxy port `7897`. Chezmoi deploys `.zshenv` and the files in `~/.config/zsh` directly. On macOS, chezmoi runs `mise install` after the first apply and whenever the rendered `[tools]` section changes. On Windows and Linux, run `mise install` from your home directory after applying the configuration. Declare additional runtime versions in the projects that need them.
 
 The SketchyBar configuration uses SbarLua. Before applying it, install Paneru, SketchyBar, jq, `Hack Nerd Font`, and `sketchybar-app-font`, and provide a compatible Lua interpreter at `~/.local/bin/lua-sketchybar` and SbarLua module at `~/.local/share/sketchybar_lua/sketchybar.so`. Chezmoi does not manage the interpreter or module. Legacy shell plugins have been removed from the source.
 
 SketchyBar reads Paneru virtual workspaces through a macOS LaunchAgent. After the first deployment, start Paneru and SketchyBar, then load the agent once with `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"`. Rift's former configuration is preserved in [archive/macos-window-managers/rift](archive/macos-window-managers/rift/).
+
+### First-run check on native Windows
+
+Install Git, chezmoi, and mise and update the chezmoi source to the revision you want to test. Use PowerShell. Confirm the config path with `mise doctor` if you set `MISE_CONFIG_DIR` or `XDG_CONFIG_HOME`. Apply just the mise config first so you can validate the toolchain independently of the Windows desktop hooks.
+
+```powershell
+Set-Location $HOME
+mise doctor
+$miseConfig = Join-Path $HOME '.config/mise/config.toml'
+chezmoi diff $miseConfig
+chezmoi apply $miseConfig
+mise install
+mise exec -- node --version
+mise exec -- pnpm --version
+mise exec -- uv --version
+mise exec -- java -version
+mise exec -- cargo --version
+```
+
+Build a real Rust project with `mise exec -- cargo build` and run the Vue or TypeScript project's documented pnpm build. Rust's MSVC target also needs the matching MSVC Build Tools and Windows SDK.
+
+After installation works via `mise exec`, follow the [PowerShell setup](https://mise.jdx.dev/shell-setup.html#powershell) for interactive commands. For an editor launched from the desktop, verify its tool paths separately using the [IDE integration guide](https://mise.jdx.dev/ide-integration.html).
+
+Before a full apply on a machine with an existing `.gitconfig`, preserve it as `.gitconfig-local` in the same directory. If `.gitconfig-local` already exists, merge any machine-specific settings you still need. Review the full `chezmoi diff` before applying.
 
 ## Daily Maintenance
 

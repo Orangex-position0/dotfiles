@@ -50,7 +50,7 @@ LazyGit 和 Yazi 的公共配置放在 `.chezmoitemplates/`。LazyGit 在 macOS 
 
 Yazi 在 macOS 和 Linux 使用 `~/.config/yazi/`，在 Windows 使用 `%APPDATA%/yazi/config/`。部署后手动运行 `ya pkg install`，恢复 `package.toml` 锁定的插件和主题。
 
-Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享，Python 3 入口和手动执行的 `restore-mise` 仅用于 macOS。
+Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享。
 
 ## IdeaVim
 
@@ -104,11 +104,35 @@ chezmoi diff
 chezmoi apply
 ```
 
-应用前请备份已有文件。这些是个人配置：`.zshrc` 包含本机 Miniconda 路径、Homebrew 插件加载和代理端口 `7897`；chezmoi 直接部署 `.zshenv` 和 `~/.config/zsh` 中的配置。需要安装 mise 工具时，在应用配置后手动运行 `restore-mise`。
+应用前请备份已有文件。这些是个人配置：`.zshrc` 包含本机 Miniconda 路径、Homebrew 插件加载和代理端口 `7897`；chezmoi 直接部署 `.zshenv` 和 `~/.config/zsh` 中的配置。macOS 首次应用配置或渲染后的 `[tools]` 发生变化时，chezmoi 会在部署后运行 `mise install`。Windows 和 Linux 在应用配置后，从用户主目录运行 `mise install`。额外的运行时版本由需要它们的项目声明。
 
 SketchyBar 配置使用 SbarLua。应用前需安装 Paneru、SketchyBar、jq、`Hack Nerd Font`、`sketchybar-app-font`，并准备相互兼容的 Lua 解释器 `~/.local/bin/lua-sketchybar` 和 SbarLua 模块 `~/.local/share/sketchybar_lua/sketchybar.so`；后两者不由 chezmoi 管理。旧 shell 插件已从 source 移除。
 
 SketchyBar 通过 macOS LaunchAgent 接收 Paneru 的虚拟工作区变化。首次部署后，启动 Paneru 和 SketchyBar，再运行一次 `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sketchybar.paneru-events.plist"` 加载该服务。Rift 的旧配置保存在 [archive/macos-window-managers/rift](archive/macos-window-managers/rift/)。
+
+### 原生 Windows 首次验收
+
+先安装 Git、chezmoi 和 mise，把 chezmoi 源仓库切到待验证的版本。在 PowerShell 中执行。如果设置过 `MISE_CONFIG_DIR` 或 `XDG_CONFIG_HOME`，以 `mise doctor` 显示的配置路径为准。先只部署 mise 配置，单独验证工具，之后再应用 Windows 桌面脚本。
+
+```powershell
+Set-Location $HOME
+mise doctor
+$miseConfig = Join-Path $HOME '.config/mise/config.toml'
+chezmoi diff $miseConfig
+chezmoi apply $miseConfig
+mise install
+mise exec -- node --version
+mise exec -- pnpm --version
+mise exec -- uv --version
+mise exec -- java -version
+mise exec -- cargo --version
+```
+
+在一个真实 Rust 项目中运行 `mise exec -- cargo build`，再按 Vue 或 TypeScript 项目的说明用 pnpm 完成一次构建。Rust 的 MSVC 目标还需要对应架构的 MSVC Build Tools 和 Windows SDK。
+
+确认 `mise exec` 能找到工具后，再按 [PowerShell 激活说明](https://mise.jdx.dev/shell-setup.html#powershell) 配置交互式命令。从桌面直接启动的编辑器，按 [IDE 集成说明](https://mise.jdx.dev/ide-integration.html) 单独验证工具路径。
+
+首次全量部署前，如果本机已有 `.gitconfig`，先将原文件保留为同目录的 `.gitconfig-local`。若 `.gitconfig-local` 已存在，先合并要保留的本机设置。应用前检查完整的 `chezmoi diff`。
 
 ## 日常维护
 

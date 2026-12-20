@@ -1,0 +1,16 @@
+{{/*
+用途 / Purpose
+按共享 mise 清单安装工具。Install tools declared in the shared mise config.
+触发 / Trigger
+macOS 首次部署后运行，渲染后的 [tools] 变化时重跑。Runs after the first macOS apply and when the rendered [tools] section changes.
+依赖与影响 / Requirements and effects
+需要 PATH 中的 mise，可能联网下载工具。Requires mise on PATH and may download tools.
+*/}}
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# mise [tools]: {{ (includeTemplate "dot_config/mise/config.toml.tmpl" . | fromToml).tools | toJson | sha256sum }}
+set -eu
+
+cd "$HOME"
+exec mise install
+{{ end -}}
