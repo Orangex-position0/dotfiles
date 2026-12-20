@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+{{- $configDir := env "XDG_CONFIG_HOME" | default (joinPath .chezmoi.homeDir ".config") }}
+{{- $localIgnore := joinPath $configDir "git" "ignore" }}
+{{- if stat $localIgnore }}
+{{ include $localIgnore -}}
+{{- end }}
