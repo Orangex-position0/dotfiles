@@ -29,6 +29,7 @@ AppData/Roaming/leopardwm/**
 Library/LaunchAgents/local.sketchybar.paneru-events.plist
 .config/tinycast/
 .config/tinycast/**
+.bash_profile
 .zshenv
 .zshrc
 .config/zsh/
@@ -44,6 +45,7 @@ AppData/Roaming/yazi/
 AppData/Roaming/yazi/**
 {{ end }}
 {{ if eq .chezmoi.os "windows" }}
+.bashrc
 .config/yazi/
 .config/yazi/**
 {{ end }}

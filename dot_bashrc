@@ -1,0 +1,14 @@
+case $- in
+    *i*) ;;
+    *) return ;;
+esac
+
+# 系统启动的 Bash 可能还没有把 Apple Silicon 的 Homebrew 加入 PATH。
+if ! command -v mise >/dev/null 2>&1 && [ -x /opt/homebrew/bin/mise ]; then
+    export PATH="/opt/homebrew/bin:$PATH"
+fi
+
+# 交互式 Bash 根据所在目录选择 mise 工具。
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate bash)"
+fi

@@ -1,0 +1,7 @@
+
+# added by Miniconda 3.0.0 installer
+export PATH="$HOME/miniconda/bin:$PATH"
+
+if [ -r "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi
