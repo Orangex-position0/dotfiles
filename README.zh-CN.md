@@ -12,7 +12,6 @@
 | --- | --- | --- |
 | `dot_zshrc` | `.zshrc` | Zsh 初始化和代理辅助函数 |
 | `dot_zshenv`、`dot_config/zsh/` | `.zshenv`、`.config/zsh/` | macOS 的 zsh 配置 |
-| `dot_config/aerospace/` | `.config/aerospace/` | macOS 的 AeroSpace 窗口管理器 |
 | `dot_config/sketchybar/` | `.config/sketchybar/` | macOS 的 SketchyBar 状态栏 |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi 文件管理器 |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast 设置 |
@@ -27,7 +26,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-`.chezmoiignore` 仅在 macOS 部署 zsh、AeroSpace、SketchyBar、Paneru 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
+`.chezmoiignore` 仅在 macOS 部署 zsh、SketchyBar、Paneru 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 

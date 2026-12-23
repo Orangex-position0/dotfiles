@@ -22,8 +22,6 @@ AppData/Roaming/leopardwm/**
 {{ if ne .chezmoi.os "darwin" }}
 .config/sketchybar/
 .config/sketchybar/**
-.config/aerospace/
-.config/aerospace/**
 .config/paneru/
 .config/paneru/**
 Library/LaunchAgents/local.sketchybar.paneru-events.plist

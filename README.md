@@ -12,7 +12,6 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 | --- | --- | --- |
 | `dot_zshrc` | `.zshrc` | Zsh initialization and proxy helpers |
 | `dot_zshenv`, `dot_config/zsh/` | `.zshenv`, `.config/zsh/` | macOS Zsh configuration |
-| `dot_config/aerospace/` | `.config/aerospace/` | AeroSpace window manager for macOS |
 | `dot_config/sketchybar/` | `.config/sketchybar/` | SketchyBar for macOS |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi file manager |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast settings |
@@ -27,7 +26,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 
 `README*.md`, `docs/`, `keyboard-layouts/` and `scripts/` are also currently managed and can be copied into the target directory. They are not excluded by `.chezmoiignore`.
 
-`.chezmoiignore` deploys zsh, AeroSpace, SketchyBar, Paneru, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
+`.chezmoiignore` deploys zsh, SketchyBar, Paneru, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
 
 ## Claude Code Configuration
 
