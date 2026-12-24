@@ -18,6 +18,18 @@ AppData/Roaming/leopardwm/**
 .config/yazi/state.toml
 
 
+# Deploy Niri only on NixOS.
+{{ $isNixOS := false }}
+{{ if eq .chezmoi.os "linux" }}
+{{ with .chezmoi.osRelease }}
+{{ $isNixOS = eq .id "nixos" }}
+{{ end }}
+{{ end }}
+{{ if not $isNixOS }}
+.config/niri/
+.config/niri/**
+{{ end }}
+
 # Ignore macOS-only configs on non-macOS systems
 {{ if ne .chezmoi.os "darwin" }}
 .config/sketchybar/
