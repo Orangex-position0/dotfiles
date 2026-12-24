@@ -15,6 +15,7 @@
 | `dot_config/sketchybar/` | `.config/sketchybar/` | macOS 的 SketchyBar 状态栏 |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi 文件管理器 |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast 设置 |
+| `dot_config/niri/config.kdl` | `.config/niri/config.kdl` | NixOS 的 Niri 配置 |
 | `dot_config/yasb/` | `.config/yasb/` | Windows 的 YASB 状态栏 |
 | `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | Windows 的 LeopardWM 窗口管理器 |
 | `dot_config/zed/*.tmpl` | `.config/zed/` | macOS/Linux 的 Zed 设置和快捷键 |
@@ -26,7 +27,7 @@
 
 `README*.md`、`docs/`、`keyboard-layouts/` 和 `scripts/` 目前也在管理范围内，可能被复制到目标目录；`.chezmoiignore` 没有排除它们。
 
-`.chezmoiignore` 仅在 macOS 部署 zsh、SketchyBar、Paneru 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
+`.chezmoiignore` 仅在 macOS 部署 zsh、SketchyBar、Paneru 和 TinyCast，仅在 Windows 部署 LeopardWM、whkd 和 YASB。Niri 仅部署到 NixOS。LazyGit、Yazi 和 Zed 会部署到各平台自己的配置路径。应用前可用 `chezmoi managed` 核对。
 
 ## Claude Code 配置
 
@@ -57,22 +58,18 @@ Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台
 
 ## LeopardWM
 
-Windows 使用官方 LeopardWM 0.4.4 + YASB，参考 `archive/macos-window-managers/rift/config.toml` 对齐滚动工作流。安装：`scoop install -g extras/leopardwm extras/whkd extras/yasb`。官方 TOML 配置由 `AppData/Roaming/leopardwm/config/config.toml` 部署到 `%APPDATA%/leopardwm/config/config.toml`，仅在 Windows 部署。旧 Komorebi stable/nightly 与 GlazeWM 已卸载；旧配置仅归档备份，不再部署。
+Windows 使用官方 LeopardWM 0.4.4 + YASB。安装：`scoop install -g extras/leopardwm extras/whkd extras/yasb`。官方 TOML 配置由 `AppData/Roaming/leopardwm/config/config.toml` 部署到 `%APPDATA%/leopardwm/config/config.toml`，仅在 Windows 部署。旧 Komorebi stable/nightly 与 GlazeWM 已卸载；旧配置仅归档备份，不再部署。
 
-- 内置独立列宽预设 `[0.5, 0.9, 1.0]`，默认 90%；`Alt + R` 原生循环，无列宽辅助脚本。
+修改 Paneru、Niri、LeopardWM、UTM 透传或 whkd 键位时，先查阅[三端窗口管理快捷键](docs/wm-keybindings.md)。
+
+- 内置列宽预设 `[0.5, 0.9, 1.0]`，默认 90%。
 - `centering_mode = "just_in_view"`、`center_past_edges = false`：已完整可见的列切换焦点时不滚动，超出视口时仅滚动到可见位置，首尾限制在内容边界；内外间隙 8 个逻辑像素。100ms ease-out 动画，系统关闭动画时仍尊重系统设置。
-- `Alt + H/L` 首尾循环焦点，`Alt + J/K` 列内上下聚焦；`Alt + Shift + H/J/K/L` 移动列或列内窗口。
-- `Alt + 1–9` 切换工作区，`Alt + Shift + 1–9` 移动窗口；`Alt + D` 返回上一工作区，`Alt + Left/Right` 切换相邻工作区。
-- `Alt + F` 全屏，`Alt + Shift + F` 切换满宽列（仍保留布局间隙），`Alt + Shift + Space` 浮动，`Alt + Shift + Q` 关闭；`Alt + S` 切换列标签，`Alt + B` 均分列宽。
-- Alt + Ctrl + H/L 每次缩小/增大列宽 50px；Alt + Ctrl + J/K 仍按高度预设步进。
-- `Alt + Shift + R` 重载 LeopardWM，`Alt + Z` 暂停；`Win + Ctrl + Escape` 紧急恢复窗口。
-- whkd 为现有 Alt 动作提供完整右 Alt 对应绑定，并处理双方的 50px 宽度调整和终端启动。右 Alt 的 H/L 通过 .config/leopardwm/focus-cycle.cs 调用官方 IPC 的 FocusPrev/FocusNext，保留跨列、列内和首尾循环；其他动作调用官方 CLI。
 - YASB 使用官方 GlazeWM 兼容端点（localhost:6123）及其工作区组件，数字标签保留，启用应用图标；组件仅显示已占用工作区与当前工作区；每个工作区最多 3 个应用图标，当前工作区悬停仍保留高亮。栏动画为 180ms，未使用的天气定义和旧 Komorebi 样式已清理。端点不能与 GlazeWM 使用同一端口。
 - MuMu 主窗口设置 tile 规则；Clash Party 也有 tile 规则，但是否可平铺仍受进程权限和窗口类型限制。
 
 登录自启由 `.chezmoiscripts/run_onchange_after_windows-window-manager.ps1.tmpl` 管理：LeopardWM 使用官方 `lwm autostart enable`，whkd 和 YASB 各保留一个当前用户 Run 入口，均指向全局 Scoop 安装。GlazeWM 的旧启动快捷方式已移除。`lwm doctor` 检查运行状态，`lwm query hotkeys` 检查实际绑定，`lwm stop` 停止。
 
-单列自动铺满、连续高度调整与滚动方向切换暂未复刻；满宽列使用 Alt + Shift + F。本机为无触控板台式机，跳过三指手势。循环焦点桥由 Windows 自带编译器按需构建到全局 Scoop 的 persist/leopardwm-tools，避免每次按键启动 PowerShell。
+单列自动铺满、连续高度调整与滚动方向切换暂未复刻。本机为无触控板台式机，跳过三指手势。
 
 ## GlazeWM
 

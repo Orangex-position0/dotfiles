@@ -15,6 +15,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 | `dot_config/sketchybar/` | `.config/sketchybar/` | SketchyBar for macOS |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi file manager |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast settings |
+| `dot_config/niri/config.kdl` | `.config/niri/config.kdl` | Niri on NixOS |
 | `dot_config/yasb/` | `.config/yasb/` | YASB status bar for Windows |
 | `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | LeopardWM window manager for Windows |
 | `dot_config/zed/*.tmpl` | `.config/zed/` | Zed settings and keymap for macOS/Linux |
@@ -26,7 +27,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 
 `README*.md`, `docs/`, `keyboard-layouts/` and `scripts/` are also currently managed and can be copied into the target directory. They are not excluded by `.chezmoiignore`.
 
-`.chezmoiignore` deploys zsh, SketchyBar, Paneru, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
+`.chezmoiignore` deploys zsh, SketchyBar, Paneru, and TinyCast only on macOS, and LeopardWM, whkd, and YASB only on Windows. Niri deploys only on NixOS. LazyGit, Yazi, and Zed use platform-specific destinations. Check `chezmoi managed` before applying.
 
 ## Claude Code Configuration
 
@@ -57,22 +58,18 @@ IdeaVim configuration for JetBrains IDEs (IntelliJ IDEA, PyCharm, etc.) with cus
 
 ## LeopardWM
 
-Windows uses official LeopardWM 0.4.4 with YASB, aligned with `archive/macos-window-managers/rift/config.toml`. Install with `scoop install -g extras/leopardwm extras/whkd extras/yasb`. Chezmoi deploys the official TOML at `AppData/Roaming/leopardwm/config/config.toml` to `%APPDATA%/leopardwm/config/config.toml` on Windows only. Komorebi stable/nightly and GlazeWM have been uninstalled; their old configurations are archived and no longer deployed.
+Windows uses official LeopardWM 0.4.4 with YASB. Install with `scoop install -g extras/leopardwm extras/whkd extras/yasb`. Chezmoi deploys the official TOML at `AppData/Roaming/leopardwm/config/config.toml` to `%APPDATA%/leopardwm/config/config.toml` on Windows only. Komorebi stable/nightly and GlazeWM have been uninstalled; their old configurations are archived and no longer deployed.
 
-- Native widths `[0.5, 0.9, 1.0]`, default 90%; `Alt + R` cycles without a helper script.
+See the [shared window-manager shortcuts](docs/wm-keybindings.md) (in Chinese) when editing Paneru, Niri, LeopardWM, or the UTM and whkd key bindings.
+
+- Native widths `[0.5, 0.9, 1.0]`, default 90%.
 - `centering_mode = "just_in_view"` keeps fully visible columns stationary on focus changes and scrolls only to reveal an off-screen column; `center_past_edges = false` clamps scrolling to content boundaries; 8 logical-pixel gaps and 100ms ease-out animation.
-- `Alt + H/L` wraps focus; `Alt + J/K` focuses vertically; `Alt + Shift + H/J/K/L` moves columns/windows.
-- `Alt + 1–9` selects workspaces, `Alt + Shift + 1–9` moves windows; `Alt + D` returns to the last workspace; `Alt + Left/Right` selects adjacent workspaces.
-- `Alt + F` fullscreen; `Alt + Shift + F` toggles full column width within gaps; `Alt + Shift + Space` floats; `Alt + Shift + Q` closes; `Alt + S` tabs a column; `Alt + B` equalizes widths.
-- Alt + Ctrl + H/L changes column width by 50px; Alt + Ctrl + J/K still steps height presets.
-- `Alt + Shift + R` reloads; `Alt + Z` pauses; `Win + Ctrl + Escape` restores windows in emergencies.
-- whkd mirrors existing Alt actions for right Alt, and handles 50px width changes and terminal launch. Right-Alt H/L uses .config/leopardwm/focus-cycle.cs to invoke official FocusPrev/FocusNext IPC, preserving column/window traversal and wraparound; other bindings use the official CLI.
 - YASB uses the official GlazeWM-compatible endpoint at localhost:6123, numeric workspace labels and app icons. Only occupied and current workspaces appear, with at most three app icons each; selected buttons retain their highlight on hover. Bar animation is 180ms; unused weather definitions and legacy Komorebi styles are removed. Do not share that port with GlazeWM.
 - MuMu main windows and Clash Party have tile rules; app permissions/window types can still prevent management.
 
 Login startup is managed by `.chezmoiscripts/run_onchange_after_windows-window-manager.ps1.tmpl`: official `lwm autostart enable` plus one current-user Run entry each for whkd and YASB, all using global Scoop executables. The old GlazeWM startup shortcut has been removed. Use `lwm doctor`, `lwm query hotkeys`, and `lwm stop` for diagnostics, bindings, and shutdown.
 
-Automatic single-column expansion, continuous height resizing and orientation switching remain unmatched. Use Alt + Shift + F for a full-width column. Three-finger gestures are skipped on this desktop without a touchpad. The focus bridge is built on demand with the Windows compiler under global Scoop persist/leopardwm-tools to avoid per-keypress PowerShell startup.
+Automatic single-column expansion, continuous height resizing and orientation switching remain unmatched. Three-finger gestures are skipped on this desktop without a touchpad.
 
 ## GlazeWM
 
