@@ -133,7 +133,7 @@ focus_follows_mouse = false
 # skip_empty_workspaces = false
 
 # Switch to the destination workspace when moving the focused window.
-# follow_window_to_workspace = false
+follow_window_to_workspace = false
 
 # At a horizontal strip edge, focus the neighboring monitor or move the focused column there.
 # These options are independent of vertical workspace_edge_wrap.
@@ -153,28 +153,40 @@ focus_follows_mouse = false
 # fullscreen_follows_focus = true
 
 [hotkeys]
-disabled = ["cycle_width_down", "cycle_width_up"]
-# Rift bindings; unbound official defaults are merged by LeopardWM.
-"Alt+H" = "focus_prev"
-"Alt+L" = "focus_next"
+# 用户配置优先，未覆盖的动作继续使用 LeopardWM 默认键位。
+"Alt+H" = "focus_left"
 "Alt+J" = "focus_down"
 "Alt+K" = "focus_up"
+"Alt+L" = "focus_right"
+"Alt+Left" = "focus_left"
+"Alt+Down" = "focus_down"
+"Alt+Up" = "focus_up"
+"Alt+Right" = "focus_right"
 "Alt+Shift+H" = "move_column_left"
-"Alt+Shift+L" = "move_column_right"
 "Alt+Shift+J" = "move_window_down"
 "Alt+Shift+K" = "move_window_up"
-"Alt+R" = "cycle_width"
-
-
+"Alt+Shift+L" = "move_column_right"
+"Alt+Shift+Left" = "move_column_left"
+"Alt+Shift+Down" = "move_window_down"
+"Alt+Shift+Up" = "move_window_up"
+"Alt+Shift+Right" = "move_column_right"
+"Alt+Ctrl+Left" = "cycle_width_down"
+"Alt+Ctrl+Down" = "cycle_height_up"
+"Alt+Ctrl+Up" = "cycle_height_down"
+"Alt+Ctrl+Right" = "cycle_width_up"
 "Alt+Ctrl+J" = "cycle_height_up"
 "Alt+Ctrl+K" = "cycle_height_down"
+"Alt+Bracket_Left" = "focus_monitor_left"
+"Alt+Bracket_Right" = "focus_monitor_right"
+"Alt+Shift+Bracket_Left" = "move_to_monitor_left"
+"Alt+Shift+Bracket_Right" = "move_to_monitor_right"
+"Alt+O" = "toggle_overview"
+"Alt+R" = "cycle_width"
 "Alt+F" = "toggle_fullscreen"
 "Alt+Shift+F" = "maximize_column"
 "Alt+Shift+Space" = "toggle_floating"
 "Alt+Shift+Q" = "close_window"
 "Alt+D" = "workspace_last"
-"Alt+Left" = "workspace_prev"
-"Alt+Right" = "workspace_next"
 "Alt+S" = "toggle_tabbed"
 "Alt+B" = "equalize_widths"
 "Alt+Shift+R" = "reload"

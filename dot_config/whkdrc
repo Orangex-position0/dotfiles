@@ -3,8 +3,8 @@
 .shell cmd
 alt + return : start "" wezterm.exe start
 
-ralt + h : "D:\GlobalScoopApps\persist\leopardwm-tools\focus-cycle.exe" previous
-ralt + l : "D:\GlobalScoopApps\persist\leopardwm-tools\focus-cycle.exe" next
+ralt + h : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus left
+ralt + l : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus right
 ralt + j : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus down
 ralt + k : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus up
 ralt + shift + h : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" move left
@@ -21,8 +21,8 @@ ralt + shift + f : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" maximize-
 ralt + shift + space : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-floating
 ralt + shift + q : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" close-window
 ralt + d : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-last
-ralt + left : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-prev
-ralt + right : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" workspace-next
+ralt + left : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus left
+ralt + right : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" focus right
 ralt + s : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" toggle-tabbed
 ralt + b : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" equalize-widths
 ralt + shift + r : "D:\GlobalScoopApps\apps\leopardwm\current\lwm.exe" reload
