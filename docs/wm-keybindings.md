@@ -29,6 +29,8 @@ Paneru（macOS）、Niri（NixOS）和 LeopardWM（Windows）共用一套核心�
 | `Alt+d` | 在最近两个工作区之间往返 | Paneru 记录通过数字键切换的工作区。Niri 和 LeopardWM 使用原生的上一工作区动作。 |
 | `Alt+o` | 切换窗口或工作区概览 | 概览范围由窗口管理器决定。 |
 
+如果首次热重载后，Noctalia 把 `ws-1` 显示成 9，用 `niri msg workspaces` 核对名称和位置。Niri 热重载会把新命名工作区逐个插入顶部，新会话则按配置声明顺序创建。单屏会话可用 `niri msg action move-workspace-to-index 1 --reference ws-1` 把对应工作区移到编号位置，依次对 `ws-1` 至 `ws-9` 执行即可。[Niri 命名工作区文档](https://niri-wm.github.io/niri/Configuration%3A-Named-Workspaces.html)
+
 ## 左右显示器
 
 | 快捷键 | 操作 |
