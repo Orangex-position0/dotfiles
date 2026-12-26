@@ -91,3 +91,6 @@ archive/
 archive/**
 
 .config/zsh/env.local.zsh
+
+# Homebrew 依赖清单仅供安装脚本读取。
+Brewfile.ghostty

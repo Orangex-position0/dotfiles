@@ -1,0 +1,65 @@
+{{- if and (eq .chezmoi.os "darwin") (get . "installGhosttyDeps" | default false) -}}
+#!/bin/sh
+set -eu
+
+fail() {
+    printf 'Ghostty dependency setup: %s\n' "$*" >&2
+    printf 'Fix the issue above, then run chezmoi apply again to retry.\n' >&2
+    exit 1
+}
+
+brewfile() {
+    cat <<'GHOSTTY_BREWFILE'
+{{ include "Brewfile.ghostty" | trim }}
+GHOSTTY_BREWFILE
+}
+
+install_cask() {
+    cask=$1
+    if ! brew=$(command -v brew); then
+        for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+            [ ! -x "$brew" ] || break
+        done
+        [ -x "$brew" ] || fail "Homebrew is required to install '$cask'. Install it from https://brew.sh/."
+    fi
+
+    recipe=$(brewfile | grep -Fx "cask \"$cask\"") ||
+        fail "Missing Homebrew entry for '$cask' in Brewfile.ghostty."
+    printf 'Ghostty dependency setup: installing %s\n' "$cask"
+    if ! printf '%s\n' "$recipe" | HOMEBREW_NO_AUTO_UPDATE=1 "$brew" bundle install --no-upgrade --file=-; then
+        fail "Homebrew could not install '$cask'. See the Homebrew output above."
+    fi
+}
+
+find_ghostty() {
+    command -v ghostty && return
+    for binary in /Applications/Ghostty.app/Contents/MacOS/ghostty "$HOME/Applications/Ghostty.app/Contents/MacOS/ghostty"; do
+        if [ -x "$binary" ]; then
+            printf '%s\n' "$binary"
+            return
+        fi
+    done
+    return 1
+}
+
+if ! ghostty=$(find_ghostty); then
+    install_cask ghostty
+    ghostty=$(find_ghostty) || fail 'Ghostty was installed, but its executable could not be found.'
+fi
+
+fonts=$("$ghostty" +list-fonts) || fail "Could not list Ghostty's available fonts."
+for entry in 'font-jetbrains-mono:JetBrains Mono' 'font-lxgw-wenkai:LXGW WenKai Mono'; do
+    cask=${entry%%:*}
+    family=${entry#*:}
+    if printf '%s\n' "$fonts" | grep -Fxq "$family"; then
+        continue
+    fi
+    install_cask "$cask"
+    fonts=$("$ghostty" +list-fonts) || fail "Could not refresh Ghostty's available fonts after installing '$cask'."
+    if ! printf '%s\n' "$fonts" | grep -Fxq "$family"; then
+        fail "Homebrew reports success for '$cask', but Ghostty cannot load $family."
+    fi
+done
+
+printf 'Ghostty dependency setup: Ghostty and both fonts are available.\n'
+{{ end -}}

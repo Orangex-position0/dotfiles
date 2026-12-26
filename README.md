@@ -38,7 +38,20 @@ The existing Claude skills documents under `docs/` are historical references, no
 
 ## Ghostty
 
-Install Ghostty, JetBrains Mono, and LXGW WenKai Mono on each machine. Chezmoi deploys the shared configuration to `~/.config/ghostty/config.ghostty` with a 14 pt font, 8 pt window padding, and the default theme. [Ghostty installation](https://ghostty.org/download)
+Chezmoi deploys the shared configuration to `~/.config/ghostty/config.ghostty` with a 14 pt font, 8 pt window padding, and the default theme. [Ghostty installation](https://ghostty.org/download)
+
+### Install on macOS
+
+To enable automatic installation on this Mac, add the following to your local chezmoi configuration file. Merge the key into the existing `[data]` table if there is one.
+
+```toml
+[data]
+installGhosttyDeps = true
+```
+
+With Homebrew installed, run `chezmoi apply`. The macOS-only script installs dependencies listed in [Brewfile.ghostty](Brewfile.ghostty) that Ghostty or macOS cannot find. An existing Ghostty app and fonts installed by hand count. The script runs on the first enabled apply and again when its contents or the Brewfile change.
+
+On failure, the terminal shows the failed dependency and Homebrew output. Resolve the error and rerun `chezmoi apply`. The script retries after a failure, and the config file may already have been deployed. On NixOS, install Ghostty and the two fonts through your system configuration.
 
 On NixOS, the Niri `Mod+T` binding looks up `ghostty` on `PATH`. If the command is missing, a desktop notification prompts you to install it. Without a working notification service, the message goes to standard error. See [the window-manager shortcuts](docs/wm-keybindings.md).
 

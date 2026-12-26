@@ -38,7 +38,20 @@ Claude Code 配置、规则和技能已交由独立仓库管理。当前 chezmoi
 
 ## Ghostty
 
-在每台机器上安装 Ghostty、JetBrains Mono 和霞鹜文楷等宽（LXGW WenKai Mono）。chezmoi 将共享配置部署到 `~/.config/ghostty/config.ghostty`，字号为 14 pt，窗口留白为 8 pt，并沿用默认主题。[Ghostty 安装页面](https://ghostty.org/download)
+chezmoi 将共享配置部署到 `~/.config/ghostty/config.ghostty`，字号为 14 pt，窗口留白为 8 pt，并沿用默认主题。[Ghostty 安装页面](https://ghostty.org/download)
+
+### macOS 安装
+
+要在这台 Mac 启用自动安装，请在本机的 chezmoi 配置文件中加入以下设置。已有 `[data]` 表时，把这个选项加到原来的表里。
+
+```toml
+[data]
+installGhosttyDeps = true
+```
+
+安装 Homebrew 后运行 `chezmoi apply`。macOS 专用脚本只安装 [Brewfile.ghostty](Brewfile.ghostty) 中缺少的依赖。手动安装的 Ghostty 和字体也会被识别。脚本在首次启用时运行，脚本或 Brewfile 改动时会再次运行。
+
+如果安装失败，终端会显示失败的依赖及 Homebrew 的报错。解决后重跑 `chezmoi apply` 即可重试。失败时，配置文件可能已经部署。NixOS 上通过系统配置安装 Ghostty 和两款字体。
 
 在 NixOS 上，Niri 的 `Mod+T` 会在 `PATH` 中查找 `ghostty`。找不到时会弹出桌面通知，提示安装。桌面通知服务不可用时，提示会写到标准错误。详见[窗口管理快捷键](docs/wm-keybindings.md)。
 
