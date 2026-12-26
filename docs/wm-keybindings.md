@@ -58,6 +58,9 @@ Paneru（macOS）、Niri（NixOS）和 LeopardWM（Windows）共用一套核心�
 | `Alt+Shift+f` | 切换满宽 | 切换全屏 | 最大化列 |
 | `Alt+s` | 切换列的标签页布局 | 打开 Noctalia 控制中心 | 切换列的标签页布局 |
 | `Alt+b` | 均分列宽 | | 均分列宽 |
+| `Mod+T` | | 启动 Ghostty | |
+
+如果 `Mod+T` 提示 Ghostty 未安装，请安装 Ghostty 并确认 `command -v ghostty` 能找到它。如果桌面通知服务不可用，提示会写到标准错误。chezmoi 提供 [Ghostty 配置](../dot_config/ghostty/config.ghostty)。
 
 ## 配置入口
 

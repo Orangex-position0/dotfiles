@@ -15,6 +15,7 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 | `dot_config/sketchybar/` | `.config/sketchybar/` | SketchyBar for macOS |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi file manager |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast settings |
+| `dot_config/ghostty/config.ghostty` | `.config/ghostty/config.ghostty` | Shared Ghostty settings for macOS and Linux |
 | `dot_config/niri/config.kdl` | `.config/niri/config.kdl` | Niri on NixOS |
 | `dot_config/yasb/` | `.config/yasb/` | YASB status bar for Windows |
 | `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | LeopardWM window manager for Windows |
@@ -34,6 +35,12 @@ The **source directory** is this Git repository (`chezmoi source-path`). The **t
 Claude Code configuration, rules and skills are managed in a separate repository. This chezmoi source no longer contains `dot_claude/` or `dot_claude_settings.json.tmpl` and does not deploy `~/.claude/` or `~/.claude_settings.json`. Maintain those targets through the separate repository; do not re-add them to chezmoi.
 
 The existing Claude skills documents under `docs/` are historical references, not instructions for configurations currently shipped by this repository.
+
+## Ghostty
+
+Install Ghostty, JetBrains Mono, and LXGW WenKai Mono on each machine. Chezmoi deploys the shared configuration to `~/.config/ghostty/config.ghostty` with a 14 pt font, 8 pt window padding, and the default theme. [Ghostty installation](https://ghostty.org/download)
+
+On NixOS, the Niri `Mod+T` binding looks up `ghostty` on `PATH`. If the command is missing, a desktop notification prompts you to install it. Without a working notification service, the message goes to standard error. See [the window-manager shortcuts](docs/wm-keybindings.md).
 
 ## Zed
 

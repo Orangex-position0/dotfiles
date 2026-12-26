@@ -15,6 +15,7 @@
 | `dot_config/sketchybar/` | `.config/sketchybar/` | macOS 的 SketchyBar 状态栏 |
 | `.chezmoitemplates/yazi/` | `.config/yazi/`, `AppData/Roaming/yazi/config/` | Yazi 文件管理器 |
 | `dot_config/tinycast/` | `.config/tinycast/` | TinyCast 设置 |
+| `dot_config/ghostty/config.ghostty` | `.config/ghostty/config.ghostty` | macOS 和 Linux 共用的 Ghostty 配置 |
 | `dot_config/niri/config.kdl` | `.config/niri/config.kdl` | NixOS 的 Niri 配置 |
 | `dot_config/yasb/` | `.config/yasb/` | Windows 的 YASB 状态栏 |
 | `AppData/Roaming/leopardwm/` | `AppData/Roaming/leopardwm/` | Windows 的 LeopardWM 窗口管理器 |
@@ -34,6 +35,12 @@
 Claude Code 配置、规则和技能已交由独立仓库管理。当前 chezmoi source 不再包含 `dot_claude/` 和 `dot_claude_settings.json.tmpl`，也不再部署 `~/.claude/` 和 `~/.claude_settings.json`。这些 target 请通过独立仓库维护，不要重新收录到 chezmoi。
 
 `docs/` 中现存的 Claude Skills 文档仅供历史参考，不代表本仓库当前提供的配置。
+
+## Ghostty
+
+在每台机器上安装 Ghostty、JetBrains Mono 和霞鹜文楷等宽（LXGW WenKai Mono）。chezmoi 将共享配置部署到 `~/.config/ghostty/config.ghostty`，字号为 14 pt，窗口留白为 8 pt，并沿用默认主题。[Ghostty 安装页面](https://ghostty.org/download)
+
+在 NixOS 上，Niri 的 `Mod+T` 会在 `PATH` 中查找 `ghostty`。找不到时会弹出桌面通知，提示安装。桌面通知服务不可用时，提示会写到标准错误。详见[窗口管理快捷键](docs/wm-keybindings.md)。
 
 ## Zed
 
