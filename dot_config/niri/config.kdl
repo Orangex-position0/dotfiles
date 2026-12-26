@@ -375,7 +375,24 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+T repeat=false hotkey-overlay-title="Open a Terminal: Ghostty" {
+        spawn-sh r#"
+            if command -v ghostty >/dev/null 2>&1; then
+                exec ghostty
+            fi
+
+            title='Ghostty is not installed'
+            message='Install Ghostty and make sure the ghostty command is on PATH.'
+            if command -v notify-send >/dev/null 2>&1 && notify-send "$title" "$message"; then
+                exit 0
+            fi
+            if command -v busctl >/dev/null 2>&1 &&
+                busctl --user --timeout=3s call org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications Notify susssasa{sv}i Niri 0 dialog-warning "$title" "$message" 0 0 6000 >/dev/null; then
+                exit 0
+            fi
+            printf '%s: %s\n' "$title" "$message" >&2
+        "#;
+    }
     Ctrl+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+D { focus-workspace-previous; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
