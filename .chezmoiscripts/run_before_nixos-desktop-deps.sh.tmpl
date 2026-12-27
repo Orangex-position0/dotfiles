@@ -1,0 +1,80 @@
+{{- if eq .chezmoi.os "linux" -}}
+{{- with .chezmoi.osRelease -}}
+{{- if eq .id "nixos" -}}
+#!/bin/sh
+
+warned_group=
+warn() {
+    if [ "$warned_group" != "$group" ]; then
+        printf 'NixOS desktop dependencies: %s\n' "$group" >&2
+        warned_group=$group
+    fi
+    printf '  - %s\n' "$1" >&2
+}
+
+check_command() {
+    command -v "$1" >/dev/null 2>&1 || warn "$2"
+}
+
+group=Ghostty
+check_command ghostty 'Missing ghostty. See modules/desktop/applications.nix.'
+if fonts=$(fc-list --format '%{family}\n' 2>/dev/null); then
+    for family in 'JetBrains Mono' 'LXGW WenKai Mono'; do
+        if ! printf '%s\n' "$fonts" | tr ',' '\n' | grep -Fxq "$family"; then
+            warn "Font not found: $family. See modules/desktop/fonts.nix."
+        fi
+    done
+else
+    warn 'Could not check fonts with fc-list. See modules/desktop/fonts.nix for the required fonts.'
+fi
+
+group=Niri
+check_command niri 'Missing niri. See modules/desktop/niri.nix.'
+check_command ghostty 'Mod+T requires ghostty. See modules/desktop/applications.nix.'
+check_command fuzzel 'The launcher shortcut requires fuzzel. See modules/desktop/applications.nix.'
+check_command swaylock 'The lock shortcut requires swaylock. Add it in modules/desktop/applications.nix if you use that shortcut.'
+check_command noctalia 'The panel shortcuts require noctalia. See modules/noctalia.nix.'
+
+# 核对 Nix 包和 XDG 数据路径，避免把已有的用户方案判为缺失。
+has_rime_file() (
+    relative_path=$1
+    shift
+    for data_dir do
+        if [ -n "$data_dir" ] && [ -r "$data_dir/$relative_path" ]; then
+            exit 0
+        fi
+    done
+    exit 1
+)
+
+group=Rime
+if fcitx=$(command -v fcitx5); then
+    fcitx_real=$(readlink -f "$fcitx" 2>/dev/null)
+    fcitx_share=${fcitx_real%/bin/fcitx5}/share
+    data_home=${XDG_DATA_HOME:-"$HOME/.local/share"}
+    data_dirs=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+
+    old_ifs=$IFS
+    IFS=:
+    set -f
+    set -- $data_dirs
+    set +f
+    IFS=$old_ifs
+
+    if ! has_rime_file fcitx5/inputmethod/rime.conf "$fcitx_share" "$data_home" "$@"; then
+        warn 'Fcitx5 cannot find the Rime addon data. See modules/desktop/input-method.nix (fcitx5-rime).'
+    fi
+    for file in rime_ice_suggestion.yaml double_pinyin_flypy.schema.yaml rime_ice.schema.yaml; do
+        if [ ! -r "$data_home/fcitx5/rime/$file" ] &&
+            ! has_rime_file "rime-data/$file" "$fcitx_share" "$@"; then
+            warn "Rime data file not found: $file. See modules/desktop/input-method.nix (rime-ice)."
+        fi
+    done
+else
+    warn 'Missing fcitx5. See modules/desktop/input-method.nix for Fcitx5, fcitx5-rime, and rime-ice.'
+fi
+
+exit 0
+{{- end -}}
+{{- end -}}
+{{- end -}}
