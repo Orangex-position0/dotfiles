@@ -1,0 +1,6 @@
+patch:
+  __include: rime_ice_suggestion:/
+  schema_list:
+    - schema: double_pinyin_flypy
+    - schema: rime_ice
+  switcher/fix_schema_list_order: true
