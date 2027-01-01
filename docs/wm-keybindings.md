@@ -44,9 +44,9 @@ Paneru（macOS）、Niri（NixOS）和 LeopardWM（Windows）共用一套核心�
 
 | 快捷键 | macOS | NixOS | Windows |
 | --- | --- | --- | --- |
-| `Ctrl+Space` | TinyCast | Fuzzel | uTools |
+| `Ctrl+Space` | TinyCast | Vicinae | uTools |
 
-在 UTM 内测试 `Ctrl+Space` 时确认实际打开的是 Fuzzel。TinyCast 的全局快捷键由 TinyCast 自己处理。测试 `Alt+Ctrl` 系列时也要留意 UTM 默认用 `Ctrl+Option` 切换输入捕获。
+在 UTM 内测试 `Ctrl+Space` 时确认实际打开的是 Vicinae。TinyCast 的全局快捷键由 TinyCast 自己处理。测试 `Alt+Ctrl` 系列时也要留意 UTM 默认用 `Ctrl+Option` 切换输入捕获。
 
 ## 平台特有键位
 

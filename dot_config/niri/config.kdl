@@ -271,6 +271,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "noctalia"
+spawn-at-startup "vicinae" "server"
 spawn-at-startup "spice-vdagent"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -393,7 +394,7 @@ binds {
             printf '%s: %s\n' "$title" "$message" >&2
         "#;
     }
-    Ctrl+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Ctrl+Space repeat=false hotkey-overlay-title="Open Vicinae" { spawn "vicinae" "toggle"; }
     Mod+D { focus-workspace-previous; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
