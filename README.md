@@ -72,6 +72,20 @@ Yazi uses `~/.config/yazi/` on macOS and Linux, and `%APPDATA%/yazi/config/` on 
 
 Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms.
 
+## Git author identity
+
+On a machine with this dotfiles repository, `chezmoi update` creates `~/.gitconfig-local` with the repository owner's name and GitHub no-reply address if the file is missing. The shared `~/.gitconfig` includes it. An existing `.gitconfig-local` is kept as-is. GitHub sign-in is configured separately.
+
+Optional overrides for a machine that uses a different identity can be set in its TOML configuration with `chezmoi edit-config` before the identity file is created:
+
+```toml
+[data.gitIdentity]
+name = "Your Name"
+email = "you@example.com"
+```
+
+To preview or apply only this file, run `chezmoi diff ~/.gitconfig-local` or `chezmoi apply ~/.gitconfig-local`.
+
 ## IdeaVim
 
 IdeaVim configuration for JetBrains IDEs (IntelliJ IDEA, PyCharm, etc.) with custom keybindings optimized for development workflow.

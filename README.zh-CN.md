@@ -72,6 +72,20 @@ Yazi 在 macOS 和 Linux 使用 `~/.config/yazi/`，在 Windows 使用 `%APPDATA
 
 Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享。
 
+## Git 提交作者身份
+
+使用本仓库的机器运行 `chezmoi update` 时，如果缺少 `~/.gitconfig-local`，chezmoi 会用仓库所有者的作者名和 GitHub noreply 地址创建该文件。共享的 `~/.gitconfig` 会导入它。已有的 `.gitconfig-local` 会保留原样。GitHub 登录单独配置。
+
+如果某台机器需要不同身份，可以在创建该文件前用 `chezmoi edit-config` 在本机的 TOML 配置中覆盖默认值：
+
+```toml
+[data.gitIdentity]
+name = "Your Name"
+email = "you@example.com"
+```
+
+如果只想预览或应用身份文件，分别运行 `chezmoi diff ~/.gitconfig-local` 或 `chezmoi apply ~/.gitconfig-local`。
+
 ## IdeaVim
 
 为 JetBrains IDEs（IntelliJ IDEA、PyCharm 等）优化的 IdeaVim 配置，包含自定义快捷键。

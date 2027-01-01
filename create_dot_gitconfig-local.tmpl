@@ -1,0 +1,8 @@
+{{- $name := dig "gitIdentity" "name" "" . | trim | default .gitIdentityDefaults.name -}}
+{{- $email := dig "gitIdentity" "email" "" . | trim | default .gitIdentityDefaults.email -}}
+{{- if or (regexMatch "[\r\n]" $name) (regexMatch "[\r\n]" $email) -}}
+{{- fail "Git author name and email must each fit on one line" -}}
+{{- end -}}
+[user]
+    name = "{{ $name | replace "\\" "\\\\" | replace "\"" "\\\"" }}"
+    email = "{{ $email | replace "\\" "\\\\" | replace "\"" "\\\"" }}"
