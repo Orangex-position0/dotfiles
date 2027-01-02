@@ -88,6 +88,21 @@ AppData/Roaming/Zed/**
 .config/zed/**
 {{- end }}
 
+# Deploy update-check components only on the matching platform.
+{{ if ne .chezmoi.os "windows" }}
+AppData/Local/chezmoi-update-check/
+AppData/Local/chezmoi-update-check/**
+{{ else }}
+.local/bin/chezmoi-update-check
+{{ end }}
+{{ if ne .chezmoi.os "darwin" }}
+Library/LaunchAgents/local.chezmoi-update-check.plist
+{{ end }}
+{{ if ne .chezmoi.os "linux" }}
+.config/systemd/user/chezmoi-update-check.service
+.config/systemd/user/chezmoi-update-check.timer
+{{ end }}
+
 # Archived configurations are versioned for recovery, never deployed.
 archive/
 archive/**

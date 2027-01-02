@@ -190,8 +190,11 @@ bash scripts/install-hooks.sh
 
 This sets `core.hooksPath` to `.githooks/`. The pre-push hook blocks branch pushes when its merge-base check finds the local branch behind the remote; it does not modify local history.
 
+Managed machines can check the dotfiles upstream at login and daily. The check sends a notification when updates are available. See [chezmoi update checks](docs/chezmoi-update-check.md) (in Chinese) for setup and troubleshooting.
+
 ## Documentation
 
+- [chezmoi update checks](docs/chezmoi-update-check.md) (in Chinese)
 - [Historical Claude skills documentation](docs/Claude-skills.md)
 - [Keyboard layouts](keyboard-layouts/readme-keyboard-layouts.md)
 

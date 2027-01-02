@@ -190,8 +190,11 @@ bash scripts/install-hooks.sh
 
 该脚本将 `core.hooksPath` 设置为 `.githooks/`。Pre-push hook 在 merge-base 检查发现本地分支落后远程时阻止推送，不会修改本地历史。
 
+受管理的机器会在登录后和每天检查 dotfiles 上游，有更新时发送桌面通知。部署和排查方法见 [chezmoi 上游更新检查](docs/chezmoi-update-check.md)。
+
 ## 文档
 
+- [chezmoi 上游更新检查](docs/chezmoi-update-check.md)
 - [Claude Skills 历史文档](docs/Claude-skills.zh-CN.md)
 - [键盘布局说明](keyboard-layouts/readme-keyboard-layouts.md)
 

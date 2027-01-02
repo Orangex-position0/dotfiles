@@ -1,0 +1,21 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+# LaunchAgent: {{ include "Library/LaunchAgents/local.chezmoi-update-check.plist.tmpl" | sha256sum }}
+# Executables: {{ .chezmoi.executable }} / {{ lookPath "git" }}
+domain="gui/$(id -u)"
+label='local.chezmoi-update-check'
+if launchctl print "$domain/$label" >/dev/null 2>&1; then
+    launchctl bootout "$domain/$label"
+fi
+launchctl enable "$domain/$label"
+launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/$label.plist"
+{{- else if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+set -eu
+# Unit templates: {{ include "dot_config/systemd/user/chezmoi-update-check.service.tmpl" | sha256sum }} {{ include "dot_config/systemd/user/chezmoi-update-check.timer" | sha256sum }}
+# Executables: {{ .chezmoi.executable }} / {{ lookPath "git" }}
+systemctl --user daemon-reload
+systemctl --user enable chezmoi-update-check.timer
+systemctl --user restart chezmoi-update-check.timer
+{{- end }}

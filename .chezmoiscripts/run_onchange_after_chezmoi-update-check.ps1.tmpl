@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+$taskName = 'Chezmoi Update Check'
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$checker = Join-Path $HOME 'AppData\Local\chezmoi-update-check\check.ps1'
+$git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
+$chezmoi = '{{ .chezmoi.executable | replace "/" "\\" | replace "'" "''" }}'
+$powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+
+# The daily trigger repeats every day, independent of the logon trigger.
+$logon = New-ScheduledTaskTrigger -AtLogOn -User $user
+$logon.Delay = 'PT30S'
+$daily = New-ScheduledTaskTrigger -Daily -At '10:00' -DaysInterval 1
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
+$arguments = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}" -Chezmoi "{1}" -Git "{2}"' -f $checker, $chezmoi, $git
+$action = New-ScheduledTaskAction -Execute $powershell -Argument $arguments
+Register-ScheduledTask -TaskName $taskName -Description 'Check the chezmoi upstream at logon and daily.' -Action $action -Trigger @($logon, $daily) -Principal $principal -Settings $settings -Force | Out-Null
+{{- end }}

@@ -1,0 +1,7 @@
+[Unit]
+Description=Check the chezmoi upstream for updates
+
+[Service]
+Type=oneshot
+ExecStart="%h/.local/bin/chezmoi-update-check" {{ .chezmoi.executable | replace "%" "%%" | quote }} {{ lookPath "git" | default "git" | replace "%" "%%" | quote }}
+TimeoutStartSec=2min
