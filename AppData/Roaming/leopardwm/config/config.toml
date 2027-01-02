@@ -210,6 +210,17 @@ follow_window_to_workspace = false
 "Alt+Shift+8" = "move_to_workspace_8"
 "Alt+9" = "switch_workspace_9"
 "Alt+Shift+9" = "move_to_workspace_9"
+# Right Alt workspace shortcuts. Shift can be pressed on either side.
+"RAlt+1" = "switch_workspace_1"
+"RAlt+Shift+1" = "move_to_workspace_1"
+"RAlt+2" = "switch_workspace_2"
+"RAlt+Shift+2" = "move_to_workspace_2"
+"RAlt+3" = "switch_workspace_3"
+"RAlt+Shift+3" = "move_to_workspace_3"
+"RAlt+4" = "switch_workspace_4"
+"RAlt+Shift+4" = "move_to_workspace_4"
+"RAlt+5" = "switch_workspace_5"
+"RAlt+Shift+5" = "move_to_workspace_5"
 
 [gestures]
 # wheel_swipes = true  # Disable wheel-based swipes without disabling modifier+wheel or native swipes.
