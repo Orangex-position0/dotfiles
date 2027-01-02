@@ -21,3 +21,11 @@ MBX_TARGET_VIEWS = "0"
 
 [settings]
 idiomatic_version_file_enable_tools = ["rust"]
+{{ if eq .chezmoi.os "linux" -}}
+{{ with .chezmoi.osRelease -}}
+{{ if eq .id "nixos" -}}
+[settings.node]
+compile = false
+{{ end -}}
+{{ end -}}
+{{ end -}}

@@ -70,7 +70,7 @@ LazyGit and Yazi use shared templates under `.chezmoitemplates/`. On macOS, Lazy
 
 Yazi uses `~/.config/yazi/` on macOS and Linux, and `%APPDATA%/yazi/config/` on Windows. After applying the config, run `ya pkg install` to restore the packages pinned in `package.toml`.
 
-Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms.
+Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms. On NixOS it uses precompiled Node.js binaries, which require nix-ld.
 
 ## Git author identity
 

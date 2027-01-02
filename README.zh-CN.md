@@ -70,7 +70,7 @@ LazyGit 和 Yazi 的公共配置放在 `.chezmoitemplates/`。LazyGit 在 macOS 
 
 Yazi 在 macOS 和 Linux 使用 `~/.config/yazi/`，在 Windows 使用 `%APPDATA%/yazi/config/`。部署后手动运行 `ya pkg install`，恢复 `package.toml` 锁定的插件和主题。
 
-Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享。
+Zed 仅在 macOS 部署 Homebrew 的 Java 路径。mise 的工具清单跨平台共享。NixOS 上的 Node.js 使用预编译包，需要启用 nix-ld。
 
 ## Git 提交作者身份
 
