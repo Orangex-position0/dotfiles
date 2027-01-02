@@ -70,7 +70,7 @@ LazyGit and Yazi use shared templates under `.chezmoitemplates/`. On macOS, Lazy
 
 Yazi uses `~/.config/yazi/` on macOS and Linux, and `%APPDATA%/yazi/config/` on Windows. After applying the config, run `ya pkg install` to restore the packages pinned in `package.toml`.
 
-Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms. On NixOS it uses precompiled Node.js binaries, which require nix-ld.
+Zed includes the Homebrew Java paths only on macOS. The mise tool list is shared across platforms. On NixOS it uses precompiled Node.js binaries, which require nix-ld. On Windows and Linux, a full chezmoi apply or update warns if mise is missing from PATH. Install mise with your preferred package manager, then run mise install.
 
 ## Git author identity
 

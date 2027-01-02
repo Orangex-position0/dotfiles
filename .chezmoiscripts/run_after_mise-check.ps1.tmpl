@@ -1,0 +1,5 @@
+{{- if eq .chezmoi.os "windows" -}}
+if (-not (Get-Command mise -CommandType Application -ErrorAction SilentlyContinue)) {
+    Write-Warning '{{ includeTemplate "mise-missing.txt" . | trim | replace "'" "''" }}'
+}
+{{- end }}

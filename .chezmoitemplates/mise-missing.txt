@@ -1,0 +1,1 @@
+mise was not found on PATH. If needed, install it with your preferred package manager. Open a new terminal, check `mise --version`, then run `mise install`. https://mise.jdx.dev/installing-mise.html

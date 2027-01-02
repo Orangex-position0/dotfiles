@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+
+if ! command -v mise >/dev/null 2>&1; then
+    printf '%s\n' '{{ includeTemplate "mise-missing.txt" . | trim | replace "'" "'\"'\"'" }}' >&2
+fi
+{{- end }}
