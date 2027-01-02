@@ -18,7 +18,7 @@ AppData/Roaming/leopardwm/**
 .config/yazi/state.toml
 
 
-# Deploy Niri and Fcitx5 Rime only on NixOS.
+# Deploy Niri, Noctalia, and Fcitx5 Rime only on NixOS.
 {{ $isNixOS := false }}
 {{ if eq .chezmoi.os "linux" }}
 {{ with .chezmoi.osRelease }}
@@ -28,6 +28,8 @@ AppData/Roaming/leopardwm/**
 {{ if not $isNixOS }}
 .config/niri/
 .config/niri/**
+.config/noctalia/
+.config/noctalia/**
 .local/share/fcitx5/
 .local/share/fcitx5/**
 {{ end }}
